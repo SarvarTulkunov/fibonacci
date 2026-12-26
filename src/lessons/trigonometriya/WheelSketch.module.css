@@ -1,0 +1,52 @@
+.label {
+  font-size: 20px;
+  paint-order: stroke;
+  stroke: #182f44;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.playback {
+  border-top: 1px solid #446075;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-top: 6px;
+  gap: 10px;
+}
+.playback input {
+  flex: 1;
+  min-width: 44px;
+  height: 44px;
+  cursor: pointer;
+  accent-color: #ffd16a;
+  margin: 0;
+}
+.playback button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: white;
+}
+.playback button:first-child {
+  color: #ffd16a;
+}
+.playback button:hover:not(:disabled) {
+  background: #294960;
+  color: white;
+}
+.playback output {
+  color: #ffd16a;
+  min-width: 46px;
+  font-weight: 625;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.playback :focus-visible {
+  outline-color: #99eee5;
+}
+@media (max-width: 500px) {
+  .playback {
+    gap: 5px;
+    padding-top: 2px;
+  }
+}

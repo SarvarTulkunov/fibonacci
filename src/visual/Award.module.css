@@ -1,0 +1,118 @@
+.award {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto;
+}
+.glint {
+  opacity: 0;
+}
+.burst {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .award[data-celebrate] {
+    overflow: visible;
+    pointer-events: none;
+    animation: reveal 270ms ease-out;
+  }
+  .award[data-celebrate] .cup {
+    transform-origin: 160px 194px;
+    animation: lift 870ms cubic-bezier(0.25, 0.7, 0.3, 1);
+  }
+  .award[data-celebrate] .orbit {
+    transform-origin: 160px 111px;
+    animation: revolve 1.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .award[data-celebrate] .stars {
+    animation: appear 680ms 370ms ease-out backwards;
+  }
+  .award[data-celebrate] .glint {
+    animation-delay: 460ms;
+  }
+  .burst {
+    display: block;
+    transform-origin: 160px 94px;
+    animation: spread 1.35s both;
+  }
+  .burst > g {
+    animation: scatter 970ms both;
+  }
+  .glint {
+    animation: polish 1s 0.25s ease-in-out;
+  }
+  .stars {
+    animation: appear 0.63s ease-out;
+    transform-origin: 50% 50%;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lift {
+  from {
+    transform: scale(0.42) rotate(-8deg);
+  }
+  44% {
+    transform: translateY(-13px) scale(1.075) rotate(3deg);
+  }
+  71% {
+    transform: scale(0.97) rotate(-1deg);
+  }
+  86% {
+    transform: scale(1.012);
+  }
+}
+@keyframes revolve {
+  from {
+    transform: scale(0.55) rotate(-55deg);
+    opacity: 0;
+  }
+}
+@keyframes spread {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(0.88);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1) translateY(36px);
+    opacity: 0;
+  }
+}
+@keyframes scatter {
+  from {
+    opacity: 0;
+  }
+  25%,
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes polish {
+  35%,
+  60% {
+    opacity: 0.33;
+  }
+  to {
+    transform: translateX(205px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}

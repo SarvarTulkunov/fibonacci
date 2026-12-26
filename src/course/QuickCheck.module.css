@@ -1,0 +1,145 @@
+.quick {
+  margin-top: 32px;
+  padding: 22px 0;
+  border-block: 1px solid var(--border);
+}
+.prompt {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.kicker,
+.note strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.prompt h3 {
+  margin-top: 5px;
+  font: 550 21px/1.36 var(--sans);
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+.prompt button {
+  font-size: 18px;
+  padding: 6px;
+}
+.solution[data-open] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 56px);
+  margin-top: 21px;
+}
+.drawing {
+  background: var(--board);
+  overflow: hidden;
+  border-radius: 12px;
+}
+.drawing svg {
+  display: block;
+  width: 100%;
+  max-height: 285px;
+  font-size: 19px;
+  font-weight: 625;
+  font-variant-numeric: tabular-nums;
+  color: #f6fafc;
+}
+.drawing text:not([fill]) {
+  fill: currentColor;
+}
+.note strong {
+  font-size: 20px;
+  gap: 8px;
+}
+.note[data-correct='false'] strong {
+  color: #ab4b20;
+}
+.note p {
+  margin: 8px 0 13px;
+  max-width: 52ch;
+  line-height: 1.48;
+}
+.math {
+  color: var(--accent);
+  font-size: 20px;
+  line-height: 1.5;
+}
+.math :global(.katex) {
+  font-size: 1.07em;
+}
+.replay {
+  margin: 12px 0 0 -8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 0 9px;
+}
+.replay svg {
+  width: 17px;
+}
+@media (max-width: 850px) {
+  .quick {
+    margin-top: 22px;
+    padding: 17px 0;
+  }
+  .prompt {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  .solution[data-open] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 20px;
+  }
+  .note strong {
+    font-size: 18px;
+  }
+  .note p {
+    font-size: 17px;
+  }
+  .math {
+    font-size: 17px;
+  }
+}
+@media (max-width: 680px) {
+  .solution[data-open] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    margin-top: 14px;
+  }
+  .prompt h3 {
+    font-size: 19px;
+  }
+  .prompt button {
+    font-size: 16px;
+  }
+  .prompt button > svg {
+    display: none;
+  }
+  .note p {
+    margin: 6px 0 9px;
+  }
+  .replay {
+    margin-top: 5px;
+  }
+  .drawing svg {
+    max-height: 242px;
+  }
+  .quick {
+    padding-bottom: 10px;
+  }
+}
+@media (max-width: 355px) {
+  .math {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+}
