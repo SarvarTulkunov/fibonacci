@@ -27,16 +27,18 @@ export function SolutionSteps({
   steps,
   guide,
   restore,
+  visual = true,
 }: {
   steps: (Explanation | { why: string; tex: string })[]
   guide: ReturnType<typeof useGuide>
+  visual?: boolean
   restore?: () => void
 }) {
   return (
     <>
       <div className={s.solutionTitle}>
         <strong>Yechim</strong>
-        <span>Qadamni tanlang va chizmada ko‘ring</span>
+        {visual && <span>Qadamni tanlang va chizmada ko‘ring</span>}
       </div>
       <ol className={s.steps} aria-label="Yechim">
         {steps.map((step, i) => {
@@ -64,7 +66,10 @@ export function SolutionSteps({
                   guide.toggle(n)
                 }}
               >
-                <span className={s.number} style={{ backgroundColor: colors[n] }}>
+                <span
+                  className={s.number}
+                  style={{ backgroundColor: colors[((i % 3) + 1) as StepNumber] }}
+                >
                   {n}
                 </span>
                 <span>

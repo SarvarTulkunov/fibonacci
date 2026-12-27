@@ -1,12 +1,9 @@
-import { AngleTest, SquareSide, ScaleSquare, MissingLeg } from './Checks'
 import { Guide, colors } from '../../course/Guide'
 import styles from './Park.module.css'
 import { useState } from 'react'
-import { coursePage } from '../../course/CoursePage'
 import { Figure, Switch } from '../../course/Figure'
 import { Slider, SvgStage, TimelineControls, useMotion } from '../../visual/Controls'
 import { Squares, Proof, Length } from './Scene'
-import { problems } from './problems'
 function Park({ direct }: { direct: boolean }) {
   return (
     <SvgStage
@@ -85,7 +82,7 @@ function Park({ direct }: { direct: boolean }) {
     </SvgStage>
   )
 }
-function Visual({ chapter }: { chapter: number }) {
+export default function Visual({ chapter }: { chapter: number }) {
   const [step, set] = useState(0),
     [a, leg] = useState(3)
   const m = useMotion()
@@ -206,110 +203,3 @@ function Visual({ chapter }: { chapter: number }) {
       )
   }
 }
-export default coursePage({
-  Visual,
-  problems,
-  chapters: [
-    {
-      name: 'Muammo',
-      title: 'Bog‘ni kesib o‘tsak, qancha yo‘l tejaymiz?',
-      intro:
-        'Bog‘ning bir burchagidan qarama-qarshi burchagiga bormoqchisiz. Chetdan yursangiz, avval 8 metr, keyin 6 metr yurishingiz kerak.',
-      body: 'Burilish burchagi 90°. Ikki yo‘lak va ularning uchlarini tutashtirgan diagonal to‘g‘ri burchakli uchburchak hosil qiladi. Tik burchakni hosil qilgan ikki tomon katet, uning qarshisidagi uzun tomon esa gipotenuza deyiladi.',
-      tex: 'c=\\sqrt{8^2+6^2}=\\sqrt{100}=10',
-      insight:
-        'Chetdan yursak, 8 + 6 = 14 metr yo‘l bosamiz. Pifagor teoremasiga ko‘ra diagonal 10 metr. Demak, bog‘ni kesib o‘tsak, 4 metr tejaymiz. Hisobda nega uzunliklarni kvadratga oshirdik?',
-      check: {
-        question: 'Ikki yo‘l 60° burchak ostida tutashsa, Pifagor teoremasini qo‘llash mumkinmi?',
-        options: ['Ha', 'Yo‘q'],
-        correct: 1,
-        Visual: AngleTest,
-        explain:
-          'Pifagor teoremasi uchun a va b orasidagi burchak 90° bo‘lishi kerak. Burchakni 60° gacha kichraytirsak, a va b o‘zgarmaydi, c esa qisqaradi.',
-        math: 'a^2+b^2 \\ne c^2',
-        alt: 'Bir xil uzunlikdagi yo‘llar avval 90°, keyin 60° burchak hosil qiladi. 60° li holatda qarshi tomon qisqaroq.',
-      },
-    },
-    {
-      name: 'Kvadratlar',
-      title: 'Uzunlikdan yuzaga o‘tamiz',
-      intro:
-        'Tomoni 3 birlik bo‘lgan kvadratga har birida 3 tadan birlik katak bo‘lgan 3 qator sig‘adi. Shuning uchun uning yuzi 3 × 3 = 9 kvadrat birlik.',
-      body: 'Endi har bir tomonni alohida kvadratning cheti deb tasavvur qiling. Katetlar a va b bo‘lsa, ularning kvadratlari a² va b² yuzalarni beradi. Gipotenuza c ga qurilgan kvadratning yuzi esa c².',
-      tex: 'a^2+b^2=c^2',
-      insight:
-        'Slayderda a ni o‘zgartiring. Ikki kichik yuza yig‘indisi doim katta yuzaga teng. Masalan, 3² + 4² = 25. Bu 25 birlik uzunlik degani emas. Tomon √25 = 5 birlik.',
-      check: {
-        question: 'Kvadratning yuzi 36 kvadrat birlik. Uning tomoni necha birlik?',
-        options: ['6', '18', '36'],
-        correct: 0,
-        Visual: SquareSide,
-        explain:
-          'Bir qatorda 6 ta katak bor. Shunday 6 ta qator 36 ta katakni beradi. Demak, kvadratning har bir tomoni 6 birlik.',
-        math: '6\\times 6=36,\\qquad \\sqrt{36}=6',
-        alt: 'Kvadrat 6 qator va 6 ustunga bo‘lingan. Jami 36 ta birlik kvadrat.',
-        mistakes: {
-          '18': 'Yuzani ikkiga bo‘lish tomon uzunligini bermaydi.',
-          '36': '36 — barcha kataklar soni.',
-        },
-      },
-    },
-    {
-      name: 'Isbot',
-      title: 'Nega bu har doim ishlaydi?',
-      intro:
-        'To‘rtta bir xil uchburchakni katta kvadrat ichiga joylaymiz. Yuqori chetda ikkita katet yonma-yon turibdi. Moviy kesma 3 birlik, sariq kesma 4 birlik. Demak, katta kvadratning tomoni 3 + 4 = 7 birlik. O‘rtadagi kvadratning har bir tomoni esa gipotenuza, ya’ni 5 birlik.',
-      body: 'Ikki o‘tkir burchak yig‘indisi 90°. Ular orasida qolgan burchak 180° − 90° = 90°. Demak, markazda kvadrat bor. Uning yuzini topish uchun katta yuzadan har biri ab/2 bo‘lgan to‘rtta uchburchakni ayiramiz.',
-      tex: 'c^2=(a+b)^2-2ab=a^2+b^2',
-      insight:
-        'Uchburchaklarni siljitganda ularning yuzi saqlanadi. Oxirida bo‘sh joy a² va b² ga ajraladi. Algebra ham xuddi shu narsani ko‘rsatadi. Qavs ochilganda hosil bo‘lgan 2ab ayirilib ketadi.',
-      check: {
-        question:
-          'Ikkala katet ham 2 baravar uzaysa, gipotenuzaga qurilgan kvadratning yuzi necha marta ortadi?',
-        options: ['2 marta', '4 marta', '8 marta'],
-        correct: 1,
-        Visual: ScaleSquare,
-        duration: 3,
-        explain:
-          'Katetlar 3 va 4 dan 6 va 8 ga uzaydi. Pushti gipotenuza ham 5 dan 10 ga uzaydi. Uni kvadratning bir tomoni deb oling. Yangi kvadratga yuzi 25 bo‘lgan to‘rtta kichik kvadrat sig‘adi.',
-        math: '10^2 \\div 5^2 = 100 \\div 25 = 4',
-        alt: '3, 4, 5 va 6, 8, 10 tomonli to‘g‘ri burchakli uchburchaklar. Gipotenuzalarga qurilgan kvadratlarning yuzalari 25 va 100.',
-        mistakes: {
-          '2 marta': '2 marta ortgan kattalik — tomon uzunligi.',
-          '8 marta': 'Yuzani hisoblashda ikkita o‘lcham qatnashadi.',
-        },
-      },
-    },
-    {
-      name: 'Misol',
-      title: 'Gipotenuza ma’lum bo‘lsa-chi?',
-      intro:
-        '13 metrli sim ustunning uchidan yerdagi qoziqqacha tarang tortilgan. Ustun 12 metr baland va yerga tik. Qoziq ustun tagidan qancha uzoqda?',
-      solution: [
-        {
-          why: 'Sim to‘g‘ri burchak qarshisida, demak u gipotenuza. Yerdagi masofani a deb belgilaymiz.',
-          tex: 'a^2+12^2=13^2',
-        },
-        {
-          why: 'Ikkala tomondan ham 12² ni ayiramiz. Shunda chap tomonda faqat a² qoladi.',
-          tex: 'a^2=169-144=25',
-        },
-        {
-          why: '5 ham, −5 ham kvadratga oshirilganda 25 chiqadi. Masofa musbat, demak javob 5 metr.',
-          tex: '\\color{#07715d}{a=\\sqrt{25}=5\\;\\text{m}}',
-        },
-      ],
-      check: {
-        question: 'Katet 8, gipotenuza 10 bo‘lsa, ikkinchi katet qaysi ifoda bilan topiladi?',
-        options: ['√(100 + 64)', '√(100 − 64)'],
-        correct: 1,
-        Visual: MissingLeg,
-        explain:
-          'Gipotenuzadagi kvadratning yuzi 100. Ma’lum katetdagi kvadratning yuzi 64. Qolgan 36 ni topgach, uning ildizini olamiz.',
-        math: '\\sqrt{10^2-8^2}=\\sqrt{36}=6',
-        alt: 'Uchburchakning tomonlariga qurilgan kvadratlar. 100 dan 64 ni ayirsak, noma’lum katetdagi kvadratning yuzi 36, tomoni 6 bo‘ladi.',
-        mistakes: { '√(100 + 64)': '100 ikkala kichik kvadrat yuzining yig‘indisi.' },
-      },
-    },
-  ],
-})

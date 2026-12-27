@@ -2,7 +2,7 @@ import type { Ref } from 'react'
 import { BookOpen, CheckCircle2, ChevronRight, FileText, Lightbulb, RotateCcw } from 'lucide-react'
 import { Award } from '../visual/Award'
 import { resultType, type Attempt } from './state'
-import type { Problem } from './types'
+import type { PublicProblem as Problem } from '../../shared/content'
 import s from './Results.module.css'
 
 const labels = {

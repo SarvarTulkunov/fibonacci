@@ -1,15 +1,12 @@
-import { HalfTurn, Projection, ExtraQuarter, HeightAtThirty } from './Checks'
 import { Guide, colors } from '../../course/Guide'
 import { useState, useImperativeHandle } from 'react'
 import type { LessonVisualProps } from '../../course/types'
-import { coursePage } from '../../course/CoursePage'
 import { Figure, Switch } from '../../course/Figure'
 import { fmt } from '../../lesson/types'
 import { Slider, SvgStage, TimelineControls, useMotion } from '../../visual/Controls'
 import { Diagram } from './Scene'
 import { Cabins } from './WheelSketch'
 import { screen, cabinHeight } from './geometry'
-import { problems } from './problems'
 function Wheel({ d }: { d: number }) {
   const height = cabinHeight(12, 10, d)
   const point = screen(d, 215, 164, 108)
@@ -69,7 +66,7 @@ function Wheel({ d }: { d: number }) {
     </SvgStage>
   )
 }
-function Visual({ chapter, alignDiagram, answered }: LessonVisualProps) {
+export default function Visual({ chapter, alignDiagram, answered }: LessonVisualProps) {
   const [angle, turn] = useState(answered ? 150 : 30)
   const m = useMotion(chapter === 0 ? (answered ? 0.5 : 1 / 12) : 0, 10)
   useImperativeHandle(alignDiagram, () => () => {
@@ -206,119 +203,3 @@ function Visual({ chapter, alignDiagram, answered }: LessonVisualProps) {
       )
   }
 }
-export default coursePage({
-  Visual,
-  problems,
-  chapters: [
-    {
-      name: 'Muammo',
-      title: 'Kabina qanchalik balandda?',
-      intro:
-        'Charxpalak markazi yerdan 12 metr balandda, radiusi 10 metr. Kabina markazi aylana bo‘ylab harakat qiladi. Eng tepada u 22 metr, eng pastda 2 metr balandda bo‘ladi.',
-      body: 'Aylanishni o‘ng chetdan boshlaymiz. Burchakni θ deb belgilab, soat miliga teskari yo‘nalishda o‘lchaymiz. Kabina balandligi markaz balandligiga uning markazdan qancha yuqori yoki pastdaligini qo‘shish orqali topiladi.',
-      tex: 'h=12+10\\sin\\theta',
-      insight:
-        'Sinus radiusning qancha qismi vertikal siljishga to‘g‘ri kelishini ishora bilan bildiradi. Masalan, 90° da to‘liq radius yuqoriga, 270° da esa pastga yo‘naladi. Kosinus ham xuddi shu ishni gorizontal yo‘nalishda bajaradi.',
-      check: {
-        question: 'Kabina chap chetga yetganda yerdan necha metr balandda bo‘ladi?',
-        options: ['2 m', '12 m', '22 m'],
-        correct: 1,
-        Visual: HalfTurn,
-        explain:
-          'Chap chetdagi kabina va markaz bir gorizontal chiziqda. Markaz yerdan 12 m balandda, kabina ham shu balandlikda.',
-        math: 'h=12+0=12\\,\\text{m}',
-        alt: 'Kabina o‘ngdan chapga yarim aylana bo‘ylab yuradi. Chap chetda markaz bilan bir balandlikda, yerdan 12 metr yuqorida turadi.',
-        mistakes: {
-          '2 m': '2 m — kabinaning eng pastdagi balandligi.',
-          '22 m': '22 m — kabinaning eng yuqoridagi balandligi.',
-        },
-        duration: 3.2,
-      },
-    },
-    {
-      name: 'Koordinatalar',
-      title: 'Sinus va kosinus nimani bildiradi?',
-      intro:
-        'Radiusni 1 birlik deb olaylik. Markaz (0, 0) da. O‘ngga yurish x ni, yuqoriga yurish y ni oshiradi. Aylana ustidagi nuqtadan gorizontal o‘qqa tik kesma tushiring.',
-      body: 'Birinchi chorakda to‘g‘ri burchakli uchburchak paydo bo‘ladi. Sinus qarshi katetning gipotenuzaga nisbati, kosinus esa yondosh katetning gipotenuzaga nisbati. Gipotenuza 1 ga teng, shuning uchun nisbatlar bevosita koordinatalardir.',
-      tex: '(x,y)=(\\cos\\theta,\\sin\\theta)',
-      insight:
-        'Boshqa choraklarda koordinatalarning ishorasini ham hisobga olamiz. Chap tomonda kosinus, pastda sinus manfiy. Pifagor teoremasidan x² + y² = 1, ya’ni cos²θ + sin²θ = 1 kelib chiqadi.',
-      check: {
-        question: '150° da nuqta yuqorida va chapda. Qaysi qiymat manfiy?',
-        options: ['Sinus', 'Kosinus', 'Ikkalasi'],
-        correct: 1,
-        Visual: Projection,
-        explain:
-          'Nuqta chapda, shuning uchun x manfiy. Kosinus x ga teng. Nuqta yuqorida bo‘lgani uchun y va sinus musbat.',
-        math: '\\cos 150^\\circ = x < 0',
-        alt: '150° da nuqtaning gorizontal koordinatasi chapga, vertikal koordinatasi yuqoriga yo‘nalgan. Faqat kosinus manfiy.',
-        mistakes: {
-          Sinus: 'Sinus uchun nuqtaning balandligiga qaraymiz.',
-          Ikkalasi: 'Har bir o‘qdagi ishorani alohida tekshiramiz.',
-        },
-      },
-    },
-    {
-      name: 'To‘lqin',
-      title: 'Aylanadan to‘lqin qanday chiqadi?',
-      intro:
-        'Aylananing yoniga yangi koordinata tekisligini qo‘yamiz. Unda gorizontal o‘q masofani emas, burilish burchagini ko‘rsatadi. Har bir burchak uchun nuqtaning y qiymatini belgilaymiz.',
-      body: '0°, 90°, 180°, 270° va 360° da balandliklar navbat bilan 0, 1, 0, −1, 0 bo‘ladi. Oradagi barcha burchaklarning balandliklarini ham belgilasak, silliq sinus grafigi hosil bo‘ladi.',
-      tex: '\\sin(\\theta+360^\\circ)=\\sin\\theta',
-      insight:
-        'Bir to‘liq aylanishdan keyin nuqta o‘z joyiga qaytadi. Shu sababli grafik har 360° da takrorlanadi. Kosinus 1 dan boshlanadi. Uning grafigi sinus grafigini 90° chapga siljitish bilan hosil bo‘ladi.',
-      check: {
-        question: '450° burchakning sinusi nechaga teng?',
-        options: ['−1', '0', '1'],
-        correct: 2,
-        Visual: ExtraQuarter,
-        explain:
-          'Bir to‘liq aylanishdan so‘ng yana 90° burilamiz. Nuqta aylananing eng yuqori joyiga keladi. Bu yerda y = 1.',
-        math: '\\sin 450^\\circ=\\sin 90^\\circ=1',
-        alt: '360° li to‘liq aylanish va 90° li chorak aylanish. Oxirgi nuqtaning y koordinatasi 1.',
-        mistakes: {
-          '0': '360° da sinus 0, ammo burilish hali tugamadi.',
-          '−1': '−1 pastki nuqtaga mos keladi.',
-        },
-        duration: 3.4,
-      },
-    },
-    {
-      name: 'Misol',
-      title: 'Bir balandlik, ikki xil burchak',
-      intro:
-        'Charxpalak markazi yerdan 12 m balandda. Radiusi 10 m. Burchakni o‘ng chetdan soat miliga teskari o‘lchaymiz. 30°, 150° va 210° dagi kabinalar yerdan qancha balandda?',
-      solution: [
-        {
-          why: 'Teng tomonli uchburchakni balandligi bo‘ylab ikkiga bo‘lsak, 30° qarshisidagi katet gipotenuzaning yarmi bo‘ladi.',
-          tex: '10\\sin 30^\\circ=10\\cdot\\tfrac12=5',
-        },
-        {
-          why: '30° va 150° dagi nuqtalar vertikal o‘qqa nisbatan simmetrik. Ikkalasi ham markazdan 5 m yuqorida.',
-          tex: '\\color{#09679a}{h_{30^\\circ}=h_{150^\\circ}=12+5=17\\;\\text{m}}',
-        },
-        {
-          why: '210° da kabina markazdan 5 m pastda. Sinusning ishorasi o‘zgaradi.',
-          tex: '\\color{#07715d}{h_{210^\\circ}=12-5=7\\;\\text{m}}',
-        },
-      ],
-      check: {
-        question:
-          'Charxpalak markazi yerdan 15 m balandda, radiusi 8 m. Kabina o‘ng chetdan soat miliga teskari 30° burildi. U yerdan qancha balandda?',
-        options: ['11 m', '19 m', '23 m'],
-        correct: 1,
-        Visual: HeightAtThirty,
-        explain:
-          '30° da kabina markazdan radiusning yarmicha yuqorida. 8 m ning yarmi 4 m. Shu 4 m ni markaz balandligiga qo‘shamiz.',
-        math: 'h=15+4=19\\,\\text{m}',
-        alt: 'Charxpalak radiusi 8 m. Kabina 15 metr balanddagi markazdan 4 metr yuqorida. Yerdan balandligi 19 m.',
-        mistakes: {
-          '11 m': 'Ayirsak, kabinani markazdan pastga joylashtirgan bo‘lamiz.',
-          '23 m': '23 m ga chiqish uchun kabina eng tepaga yetishi kerak.',
-        },
-        duration: 2.4,
-      },
-    },
-  ],
-})

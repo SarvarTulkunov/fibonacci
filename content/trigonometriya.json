@@ -1,0 +1,379 @@
+{
+  "id": "trigonometriya",
+  "title": "Sinus va kosinus",
+  "question": "Aylana qanday qilib to‘lqinga aylanadi?",
+  "needs": "Koordinatalar va to‘g‘ri burchakli uchburchak",
+  "experiment": "trigonometriya",
+  "lessons": [
+    {
+      "id": "trigonometriya-wheel",
+      "version": 1,
+      "name": "Muammo",
+      "title": "Kabina qanchalik balandda?",
+      "intro": "Charxpalak markazi yerdan 12 metr balandda, radiusi 10 metr. Kabina markazi aylana bo‘ylab harakat qiladi. Eng tepada u 22 metr, eng pastda 2 metr balandda bo‘ladi.",
+      "visual": "trigonometriya:0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Aylanishni o‘ng chetdan boshlaymiz. Burchakni θ deb belgilab, soat miliga teskari yo‘nalishda o‘lchaymiz. Kabina balandligi markaz balandligiga uning markazdan qancha yuqori yoki pastdaligini qo‘shish orqali topiladi."
+        },
+        {
+          "type": "formula",
+          "latex": "h=12+10\\sin\\theta"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sinus radiusning qancha qismi vertikal siljishga to‘g‘ri kelishini ishora bilan bildiradi. Masalan, 90° da to‘liq radius yuqoriga, 270° da esa pastga yo‘naladi. Kosinus ham xuddi shu ishni gorizontal yo‘nalishda bajaradi."
+        }
+      ],
+      "check": {
+        "question": "Kabina chap chetga yetganda yerdan necha metr balandda bo‘ladi?",
+        "options": [
+          "2 m",
+          "12 m",
+          "22 m"
+        ],
+        "correct": 1,
+        "visual": "HalfTurn",
+        "explain": "Chap chetdagi kabina va markaz bir gorizontal chiziqda. Markaz yerdan 12 m balandda, kabina ham shu balandlikda.",
+        "math": "h=12+0=12\\,\\text{m}",
+        "alt": "Kabina o‘ngdan chapga yarim aylana bo‘ylab yuradi. Chap chetda markaz bilan bir balandlikda, yerdan 12 metr yuqorida turadi.",
+        "mistakes": {
+          "2 m": "2 m — kabinaning eng pastdagi balandligi.",
+          "22 m": "22 m — kabinaning eng yuqoridagi balandligi."
+        },
+        "duration": 3.2
+      }
+    },
+    {
+      "id": "trigonometriya-coordinates",
+      "version": 1,
+      "name": "Koordinatalar",
+      "title": "Sinus va kosinus nimani bildiradi?",
+      "intro": "Radiusni 1 birlik deb olaylik. Markaz (0, 0) da. O‘ngga yurish x ni, yuqoriga yurish y ni oshiradi. Aylana ustidagi nuqtadan gorizontal o‘qqa tik kesma tushiring.",
+      "visual": "trigonometriya:1",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Birinchi chorakda to‘g‘ri burchakli uchburchak paydo bo‘ladi. Sinus qarshi katetning gipotenuzaga nisbati, kosinus esa yondosh katetning gipotenuzaga nisbati. Gipotenuza 1 ga teng, shuning uchun nisbatlar bevosita koordinatalardir."
+        },
+        {
+          "type": "formula",
+          "latex": "(x,y)=(\\cos\\theta,\\sin\\theta)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Boshqa choraklarda koordinatalarning ishorasini ham hisobga olamiz. Chap tomonda kosinus, pastda sinus manfiy. Pifagor teoremasidan x² + y² = 1, ya’ni cos²θ + sin²θ = 1 kelib chiqadi."
+        }
+      ],
+      "check": {
+        "question": "150° da nuqta yuqorida va chapda. Qaysi qiymat manfiy?",
+        "options": [
+          "Sinus",
+          "Kosinus",
+          "Ikkalasi"
+        ],
+        "correct": 1,
+        "visual": "Projection",
+        "explain": "Nuqta chapda, shuning uchun x manfiy. Kosinus x ga teng. Nuqta yuqorida bo‘lgani uchun y va sinus musbat.",
+        "math": "\\cos 150^\\circ = x < 0",
+        "alt": "150° da nuqtaning gorizontal koordinatasi chapga, vertikal koordinatasi yuqoriga yo‘nalgan. Faqat kosinus manfiy.",
+        "mistakes": {
+          "Sinus": "Sinus uchun nuqtaning balandligiga qaraymiz.",
+          "Ikkalasi": "Har bir o‘qdagi ishorani alohida tekshiramiz."
+        }
+      }
+    },
+    {
+      "id": "trigonometriya-wave",
+      "version": 1,
+      "name": "To‘lqin",
+      "title": "Aylanadan to‘lqin qanday chiqadi?",
+      "intro": "Aylananing yoniga yangi koordinata tekisligini qo‘yamiz. Unda gorizontal o‘q masofani emas, burilish burchagini ko‘rsatadi. Har bir burchak uchun nuqtaning y qiymatini belgilaymiz.",
+      "visual": "trigonometriya:2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "0°, 90°, 180°, 270° va 360° da balandliklar navbat bilan 0, 1, 0, −1, 0 bo‘ladi. Oradagi barcha burchaklarning balandliklarini ham belgilasak, silliq sinus grafigi hosil bo‘ladi."
+        },
+        {
+          "type": "formula",
+          "latex": "\\sin(\\theta+360^\\circ)=\\sin\\theta"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bir to‘liq aylanishdan keyin nuqta o‘z joyiga qaytadi. Shu sababli grafik har 360° da takrorlanadi. Kosinus 1 dan boshlanadi. Uning grafigi sinus grafigini 90° chapga siljitish bilan hosil bo‘ladi."
+        }
+      ],
+      "check": {
+        "question": "450° burchakning sinusi nechaga teng?",
+        "options": [
+          "−1",
+          "0",
+          "1"
+        ],
+        "correct": 2,
+        "visual": "ExtraQuarter",
+        "explain": "Bir to‘liq aylanishdan so‘ng yana 90° burilamiz. Nuqta aylananing eng yuqori joyiga keladi. Bu yerda y = 1.",
+        "math": "\\sin 450^\\circ=\\sin 90^\\circ=1",
+        "alt": "360° li to‘liq aylanish va 90° li chorak aylanish. Oxirgi nuqtaning y koordinatasi 1.",
+        "mistakes": {
+          "0": "360° da sinus 0, ammo burilish hali tugamadi.",
+          "−1": "−1 pastki nuqtaga mos keladi."
+        },
+        "duration": 3.4
+      }
+    },
+    {
+      "id": "trigonometriya-example",
+      "version": 1,
+      "name": "Misol",
+      "title": "Bir balandlik, ikki xil burchak",
+      "intro": "Charxpalak markazi yerdan 12 m balandda. Radiusi 10 m. Burchakni o‘ng chetdan soat miliga teskari o‘lchaymiz. 30°, 150° va 210° dagi kabinalar yerdan qancha balandda?",
+      "visual": "trigonometriya:3",
+      "blocks": [
+        {
+          "type": "example",
+          "steps": [
+            {
+              "why": "Teng tomonli uchburchakni balandligi bo‘ylab ikkiga bo‘lsak, 30° qarshisidagi katet gipotenuzaning yarmi bo‘ladi.",
+              "tex": "10\\sin 30^\\circ=10\\cdot\\tfrac12=5"
+            },
+            {
+              "why": "30° va 150° dagi nuqtalar vertikal o‘qqa nisbatan simmetrik. Ikkalasi ham markazdan 5 m yuqorida.",
+              "tex": "\\color{#09679a}{h_{30^\\circ}=h_{150^\\circ}=12+5=17\\;\\text{m}}"
+            },
+            {
+              "why": "210° da kabina markazdan 5 m pastda. Sinusning ishorasi o‘zgaradi.",
+              "tex": "\\color{#07715d}{h_{210^\\circ}=12-5=7\\;\\text{m}}"
+            }
+          ]
+        }
+      ],
+      "check": {
+        "question": "Charxpalak markazi yerdan 15 m balandda, radiusi 8 m. Kabina o‘ng chetdan soat miliga teskari 30° burildi. U yerdan qancha balandda?",
+        "options": [
+          "11 m",
+          "19 m",
+          "23 m"
+        ],
+        "correct": 1,
+        "visual": "HeightAtThirty",
+        "explain": "30° da kabina markazdan radiusning yarmicha yuqorida. 8 m ning yarmi 4 m. Shu 4 m ni markaz balandligiga qo‘shamiz.",
+        "math": "h=15+4=19\\,\\text{m}",
+        "alt": "Charxpalak radiusi 8 m. Kabina 15 metr balanddagi markazdan 4 metr yuqorida. Yerdan balandligi 19 m.",
+        "mistakes": {
+          "11 m": "Ayirsak, kabinani markazdan pastga joylashtirgan bo‘lamiz.",
+          "23 m": "23 m ga chiqish uchun kabina eng tepaga yetishi kerak."
+        },
+        "duration": 2.4
+      }
+    }
+  ],
+  "practiceSets": [
+    {
+      "id": "trigonometriya-practice",
+      "title": "Mashqlar",
+      "exercises": [
+        {
+          "id": "trigonometriya-point",
+          "version": 1,
+          "skill": "Koordinatalar",
+          "prompt": "Nuqtaning koordinatalari qanday?",
+          "given": "Radiusi 1 bo‘lgan aylanada o‘ng chetdan boshlang. Soat miliga teskari 90° buriling. Javobni (x, y) tartibida tanlang.",
+          "diagram": {
+            "kind": "angle",
+            "scene": "coordinates",
+            "angle": 90
+          },
+          "options": [
+            "(1, 0)",
+            "(0, 1)",
+            "(0, −1)",
+            "(−1, 0)"
+          ],
+          "answer": "(0, 1)",
+          "hint": "O‘ng chetdan soat miliga teskari chorak aylanish qiling.",
+          "mistakes": {
+            "(1, 0)": "Bu boshlang‘ich nuqta. Chorak aylanishdan so‘ng nuqta tepaga chiqadi."
+          },
+          "steps": [
+            {
+              "why": "O‘ng chetdan chorak aylansangiz, eng yuqori nuqtaga kelasiz.",
+              "math": "360° ÷ 4 = 90°"
+            },
+            {
+              "why": "Nuqta tik o‘q ustida. Markazdan chapga ham, o‘ngga ham siljimadingiz.",
+              "math": "x = 0"
+            },
+            {
+              "why": "Markazdan bir radius yuqoridasiz. Avval x, keyin y ni yozing.",
+              "math": "y = 1  →  (0, 1)"
+            }
+          ]
+        },
+        {
+          "id": "trigonometriya-sine",
+          "version": 1,
+          "skill": "Sinus qiymati",
+          "prompt": "30° ning sinusi nechaga teng?",
+          "given": "Birlik aylanada sinus nuqtaning y koordinatasiga teng. Javobni o‘nli kasrda yozing.",
+          "diagram": {
+            "kind": "angle",
+            "scene": "sine",
+            "angle": 30
+          },
+          "answer": 0.5,
+          "hint": "30° qarshisidagi katet gipotenuzaning yarmiga teng.",
+          "mistakes": {
+            "0.87": "Bu kosinusga yaqin. Sinus nuqtaning balandligini bildiradi."
+          },
+          "steps": [
+            {
+              "why": "Markazdan nuqtagacha chizilgan radius uchburchakning gipotenuzasi.",
+              "math": "r = 1"
+            },
+            {
+              "why": "Uchburchakni x o‘qiga nisbatan akslantiramiz. Markazdagi burchak 60° ga teng bo‘ladi. Hosil bo‘lgan teng tomonli uchburchakning tik tomoni 1 ga teng. Uning yarmi yuqorida.",
+              "math": "y = 1 ÷ 2 = 0,5"
+            },
+            {
+              "why": "Sinus tik katetning gipotenuzaga nisbatidir.",
+              "math": "sin 30° = 0,5 ÷ 1 = 0,5"
+            }
+          ]
+        },
+        {
+          "id": "trigonometriya-signs",
+          "version": 1,
+          "skill": "Chorak va ishora",
+          "prompt": "240° da kosinus va sinusning ishoralari qanday?",
+          "given": "Avval gorizontal koordinataning, keyin vertikal koordinataning ishorasini tanlang.",
+          "diagram": {
+            "kind": "angle",
+            "scene": "signs",
+            "angle": 240
+          },
+          "options": [
+            "(+, +)",
+            "(+, −)",
+            "(−, +)",
+            "(−, −)"
+          ],
+          "answer": "(−, −)",
+          "hint": "240° uchinchi chorakda. Nuqta markazning qaysi tomonida?",
+          "steps": [
+            {
+              "why": "180° da chap chetga yetasiz. Yana 60° burilgach, uchinchi chorakdasiz.",
+              "math": "180° < 240° < 270°"
+            },
+            {
+              "why": "Nuqta markazdan chapda. Kosinus gorizontal koordinataga teng.",
+              "math": "cos 240° = x < 0"
+            },
+            {
+              "why": "Nuqta markazdan pastda. Sinus ham manfiy.",
+              "math": "sin 240° = y < 0  →  (−, −)"
+            }
+          ]
+        },
+        {
+          "id": "trigonometriya-periodicity",
+          "version": 1,
+          "skill": "Davriylik",
+          "prompt": "810° burchakning sinusi nechaga teng?",
+          "given": "Grafikda bir to‘liq aylanish 360° ga teng. Avval nechta to‘liq aylanish borligini aniqlab ko‘ring.",
+          "diagram": {
+            "kind": "wave",
+            "angle": 810
+          },
+          "answer": 1,
+          "hint": "To‘liq aylanish 360°. Bir necha to‘liq aylanishni ayirib ko‘ring.",
+          "mistakes": {
+            "0": "Ikki aylanishdan keyin yana 90° burilasiz. Shu paytda nuqta tepada."
+          },
+          "steps": [
+            {
+              "why": "Birinchi ikki to‘lqin ikkita to‘liq aylanishga mos keladi.",
+              "math": "2 × 360° = 720°"
+            },
+            {
+              "why": "Ikki aylanishdan keyin nuqta boshlang‘ich joyiga qaytadi. Qolgan burchakni topamiz.",
+              "math": "810° − 720° = 90°"
+            },
+            {
+              "why": "Yana chorak aylanganda grafik cho‘qqisiga chiqamiz. Uning balandligi 1.",
+              "math": "sin 810° = sin 90° = 1"
+            }
+          ]
+        },
+        {
+          "id": "trigonometriya-identity",
+          "version": 1,
+          "skill": "Asosiy ayniyat",
+          "prompt": "cos θ nechaga teng?",
+          "given": "sin θ = 0,6. Birlik aylanada θ burchakka mos nuqta ikkinchi chorakda, ya’ni yuqorida va chapda.",
+          "diagram": {
+            "kind": "angle",
+            "scene": "cosine",
+            "angle": 143.13010235415598
+          },
+          "answer": -0.8,
+          "hint": "cos²θ = 1 − sin²θ. Chap tomonda x ning ishorasini tekshiring.",
+          "mistakes": {
+            "0.8": "Moduli to‘g‘ri. Ikkinchi chorakda x manfiy.",
+            "0.64": "Bu kosinusning kvadrati. Ildizni va chorakni hisobga oling."
+          },
+          "steps": [
+            {
+              "why": "Tik katet 0,6 ga teng. Gipotenuza birlik aylananing radiusi.",
+              "math": "y = 0,6  va  r = 1"
+            },
+            {
+              "why": "Pifagor teoremasi orqali gorizontal katetning uzunligini topamiz.",
+              "math": "x² = 1² − 0,6² = 0,64.  |x| = √0,64 = 0,8"
+            },
+            {
+              "why": "Nuqta tik o‘qdan chapda. Uzunlik musbat, lekin x koordinata manfiy.",
+              "math": "cos θ = x = −0,8"
+            }
+          ]
+        },
+        {
+          "id": "trigonometriya-height",
+          "version": 1,
+          "skill": "Charxpalak",
+          "prompt": "Sariq kabinaning markazi yerdan necha metr balandda?",
+          "given": "Charxpalakning radiusi 12 m, markazi yerdan 18 m balandda. Kabina avval o‘ng chetda (0°) edi. U soat miliga teskari 330° aylandi.",
+          "diagram": {
+            "kind": "wheel",
+            "height": 18,
+            "radius": 12,
+            "angle": 330
+          },
+          "answer": 12,
+          "unit": "m",
+          "hint": "O‘ng chetda kabina markaz bilan bir balandlikda. 330° dan keyin boshlang‘ich nuqtaga yana necha daraja qoladi?",
+          "mistakes": {
+            "24": "Kabina markazdan pastda. Siljish manfiy.",
+            "-6": "Bu markazga nisbatan siljish. Yerdan o‘lchash uchun markaz balandligini qo‘shing."
+          },
+          "steps": [
+            {
+              "why": "Bir to‘liq aylanish 360°. Kabina o‘ng chetga qaytishi uchun yana 30° aylanishi kerak.",
+              "math": "360° − 330° = 30°"
+            },
+            {
+              "why": "Qiya kesma charxpalak radiusiga teng, ya’ni 12 m. 30° burchak qarshisidagi tik kesma uning yarmiga teng.",
+              "math": "12 × sin 30° = 12 × ½ = 6 m"
+            },
+            {
+              "why": "Kabina markazdan 6 m pastda. Shuning uchun markaz balandligidan 6 m ni ayiramiz.",
+              "math": "18 m − 6 m = 12 m"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

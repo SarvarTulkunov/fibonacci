@@ -1,48 +1,22 @@
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
-import { catalog } from './catalog'
-
-const keys = catalog.flatMap(({ slug }) => {
-  const base = 'visual-math:v1:' + slug
-  return [base, base + ':mavzu', base + ':mashq']
-})
-const backup = 'visual-math:v1:undo'
-
-function available() {
-  try {
-    if (keys.some((key) => localStorage.getItem(key) !== null)) return 'reset'
-    if (sessionStorage.getItem(backup)) return 'undo'
-  } catch {
-    return null
-  }
-}
-
-// Only mounted on the catalog, after lesson writers have unmounted.
+import { dashboard, reset } from '../storage/client'
 export function ProgressReset() {
   const [confirm, ask] = useState(false)
   const [error, fail] = useState(false)
-  const action = available()
-  function apply() {
+  const [busy, setBusy] = useState(false)
+  const action = dashboard.undo ? 'undo' : dashboard.entries.length ? 'reset' : null
+  async function apply() {
+    if (!action || busy) return
+    setBusy(true)
     try {
-      if (action !== available()) throw Error()
-      if (action === 'reset') {
-        const values = JSON.stringify(keys.map((key) => localStorage.getItem(key)))
-        sessionStorage.setItem(backup, values)
-        if (sessionStorage.getItem(backup) !== values) throw Error()
-        keys.forEach((key) => localStorage.removeItem(key))
-      } else {
-        const values = JSON.parse(sessionStorage.getItem(backup) || 'null')
-        if (!Array.isArray(values) || values.length !== keys.length) throw Error()
-        keys.forEach((key, index) => {
-          if (typeof values[index] === 'string') localStorage.setItem(key, values[index])
-        })
-        sessionStorage.removeItem(backup)
-      }
+      await reset(action)
       ask(false)
       fail(false)
-      window.dispatchEvent(new Event('progresschange'))
     } catch {
       fail(true)
+    } finally {
+      setBusy(false)
     }
   }
   if (!action) return null
@@ -51,8 +25,8 @@ export function ProgressReset() {
       {action === 'undo' ? (
         <>
           <p role="status">
-            Barcha darslar boshidan boshlanadi. Yangi darsni ochguningizcha avvalgi natijalarni shu
-            varaqda tiklashingiz mumkin.
+            Barcha darslar boshidan boshlanadi. Yangi darsni ochguningizcha avvalgi natijalarni
+            tiklashingiz mumkin.
           </p>
           <button className="secondary" onClick={apply}>
             Avvalgi natijalarni tiklash
@@ -61,7 +35,8 @@ export function ProgressReset() {
       ) : confirm ? (
         <>
           <p role="alert">
-            Uchala darsdagi o‘qish tarixi, tajribalar va mashq natijalarini tozalaysizmi?
+            Barcha darsdagi o‘qish tarixi, tajribalar va mashq natijalarini tozalaysizmi? Nishonlar va
+            urinishlar tarixi saqlanadi.
           </p>
           <button className="secondary" onClick={() => ask(false)}>
             Bekor qilish

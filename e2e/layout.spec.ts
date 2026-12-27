@@ -52,8 +52,10 @@ for (const [width, height] of [
             ),
           { slug, stepId: step.id, params: slug === 'doira' ? { r: 3, n: 16 } : def.initial },
         )
-        await page.goto('/#/dars/' + slug)
+        await page.context().clearCookies()
         await page.reload()
+        await page.locator('h1').waitFor()
+        await page.goto('/#/dars/' + slug)
         await page.locator('svg[role=img]').waitFor()
         if (i === 2 && slug !== 'trigonometriya') await page.getByRole('slider').first().press('End')
         if (i === 3 && slug === 'pifagor') {

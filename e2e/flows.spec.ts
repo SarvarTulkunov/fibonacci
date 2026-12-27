@@ -96,6 +96,7 @@ test('reload, reset, keyboard and corrupted progress', async ({ page: p }) => {
   await p.goto('/#/nope')
   await p.getByText('Darslarga qaytish').click()
   await p.evaluate(() => localStorage.setItem('visual-math:v1:doira', 'broken'))
+  await p.reload()
   await p.goto('/#/dars/doira')
   await button(p, '8').focus()
   await p.keyboard.press('Space')
@@ -121,7 +122,7 @@ test('blocked storage', async ({ page: p }) => {
     }),
   )
   await p.goto('/#/dars/pifagor')
-  await expect(p.getByRole('status')).toBeVisible()
+  await expect(p.getByRole('status')).toHaveCount(0)
   await choose(p, '6', 'Keyingi')
   await expect(slider(p, 'b')).toBeVisible()
 })
@@ -153,6 +154,7 @@ for (const [slug, stepId, params, answer, reason] of [
         ),
       { slug, stepId, params },
     )
+    await p.reload()
     await p.goto('/#/dars/' + slug)
     if (slug === 'trigonometriya') await choose(p, '(+, +)', '(−, +)')
     else {

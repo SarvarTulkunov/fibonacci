@@ -18,8 +18,11 @@ Node.js 24.14.0 LTS va npm 11.9.0 bilan tekshirildi. Node versiyasi `.nvmrc` fay
 
 ```sh
 npm ci
+npm run db:dev
 npm run dev
 ```
+
+Lokal baza uchun PostgreSQL 17 dasturlarini PATH ga qo‘shing. `npm run db:dev` alohida bazani 55473-portda ishga tushiradi, migratsiyalarni qo‘llaydi va darslarni yuklaydi. Mavjud bazani ulash va yangi fan qo‘shish uchun [baza qo‘llanmasini](db/README.md) ko‘ring.
 
 Terminalda ko‘rsatilgan manzilni oching. Standart manzil [localhost:5173](http://localhost:5173/#/).
 
@@ -60,19 +63,15 @@ Remove-Item Env:CAPTURE
 
 ## Joylashtirish va saqlash
 
-`npm run build` buyrug‘idan keyin `dist/` ichidagi barcha fayllarni tuzilishini saqlagan holda statik hostingga ko‘chiring. Server `index.html` ni ochishi kerak. Havolalar hash orqali ishlaydi, yo‘llarni serverda qayta yozish shart emas. Nisbiy manzillar tufayli loyiha ichki papkada ham ishlaydi. Faylni diskdan ikki marta bosib ochish o‘rniga HTTP orqali xizmat ko‘rsating. Source Sans 3, Source Serif 4 va KaTeX shriftlari buildga kiradi.
+Ilova PostgreSQL va Cloudflare Worker orqali ishlaydi. Vite mahalliy ishga tushirish va tekshirish uchun shu API ni ulaydi. [Baza qo‘llanmasida](db/README.md) ulanish, migratsiyalar, Supabase orqali kirish va Cloudflare sozlamalari keltirilgan. Joylashtirishdan avval maqsadli bazada `npm run db:setup` buyrug‘ini bajaring.
 
-Har bir bo‘limning natijasi shu brauzerda alohida saqlanadi. Tajriba uchun `visual-math:v1:{slug}`, o‘qish va mashqlar uchun mos ravishda `:mavzu` va `:mashq` qo‘shimchalari ishlatiladi. Darsning qadam IDsi, parametrlari, javoblari, oxirgi yangilanish va tugallanganlik belgisi saqlanadi. Animatsiya kadrlari saqlanmaydi. Saqlash taqiqlangan bo‘lsa, joriy dars ishlashda davom etadi, lekin undan chiqilgach natijalar yo‘qolishi mumkin. “Qayta boshlash” faqat tanlangan tajribani yangilaydi. Brauzer ma’lumotlarini o‘chirish shu manzildagi barcha natijalarni o‘chiradi.
+O‘qish jarayoni, tajriba va mashq natijalari bazada saqlanadi. Avvalgi ma’lumotlarni ko‘chirish uchun ilovani oldin ishlatgan brauzeringiz va manzilingizda oching. Bazaga saqlangan yozuvlargina brauzerdan olib tashlanadi. Mehmon hisobiga kirish uchun cookie kerak. Yordam oynasida nishonlarni ko‘rishingiz mumkin. Barcha darslarni qayta boshlaganda urinishlar tarixi va nishonlar saqlanadi.
 
-## To‘rtinchi darsni qo‘shish
+## Yangi fan yoki dars qo‘shish
 
-1. `src/lessons/{slug}/steps.ts` ichida parametrlar turini, boshlang‘ich qiymatlarni, tekshirish funksiyasini va noyob IDli beshta qadamni yozing. Mavjud darslardagi `Config<P>` dan foydalaning.
-2. Sof hisoblarni `geometry.ts` ga, ularga oid invariantlarni `geometry.test.ts` ga va javoblarni tekshirishni `assessment.ts` ga joylang. `Scene.tsx` ichida `Model<P>`, `Task`, `SvgStage` va kerakli boshqaruvlardan foydalaning. `Formula` ga faqat muallif yozgan TeX bering.
-3. `index.ts` dan `lesson({ ...config, Scene, summary })` natijasini standart eksport qiling. `src/app/catalog.ts` ga dars ma’lumotlarini va `lazy(() => import('../lessons/{slug}'))` ni qo‘shing. Ilova nomi shu fayldagi `appName` orqali o‘zgaradi.
-4. `Course.tsx` ichida `coursePage({Visual, chapters, problems})` ni eksport qiling. To‘rtta qism va `problems.ts` uchun oltita mashq tayyorlang. Har bir mashq uchun uchta `steps` yozing. Har bir qadamda `why` sababni, `math` hisobni ko‘rsatsin. SVG ichida mos o‘lchovlarni `Guide` bilan belgilang. `catalog.ts` dagi `Course` maydoniga dinamik import qo‘shing. `e2e/course.spec.ts` da yangi mavzu bo‘yicha to‘g‘ri javoblarni kiriting.
-5. `src/app/Art.tsx` ichidagi `Thumbnail` ro‘yxatiga mos SVG qo‘shing. `e2e/layout.spec.ts` ro‘yxatini kengaytiring va yangi dars uchun yakuniy misolgacha boradigan Playwright testini yozing. Yuqoridagi tekshiruvlarni bajaring.
+[Fanlar ro‘yxatiga](content/catalog.json) fan, kurs, modul va mavzu identifikatorlarini kiriting. Mavzuga tegishli JSON faylini [namuna](db/README.md#adding-a-subject) asosida yarating. Darslar, misollar, mashqlar va yechim qadamlari sonini o‘zingiz belgilang. Mavjud dars yoki mashq matnini o‘zgartirganda uning versiyasini oshiring. So‘ng `npm run db:seed` buyrug‘ini bajaring.
 
-## Natijalar
+## Avvalgi statik versiya sinovlari
 
 Sinov muhiti Windows 11 Pro, Intel Core i9-14900HX, Node 24.14.0.
 

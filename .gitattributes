@@ -1,0 +1,2 @@
+# Drizzle records a checksum of the exact migration file contents.
+db/migrations/*.sql text eol=lf

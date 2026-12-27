@@ -19,6 +19,7 @@ export const config: Config<Angle> = {
     {
       id: 'plot',
       kind: 'explore',
+      label: 'Kuzatish',
       prompt: 'Aylana qanday qilib to‘lqinga aylanadi?',
       hint: 'Grafikda gorizontal o‘q burchakni bildiradi. Bir xil burchakda ikkala sariq nuqtaning balandligi teng.',
     },

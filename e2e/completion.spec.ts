@@ -3,31 +3,29 @@ import { expect, test } from '@playwright/test'
 test('reset and undo are scoped to catalog progress', async ({ page }) => {
   await page.goto('/')
   const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
-  const before = await page.evaluate(() => {
+  await page.locator('h3').first().waitFor()
+  await page.evaluate(() => {
     localStorage.setItem('unrelated', 'keep')
-    for (const slug of ['doira', 'trigonometriya', 'pifagor']) {
-      for (const mode of ['', ':mashq', ':mavzu']) {
-        localStorage.setItem(
-          'visual-math:v1:' + slug + mode,
-          JSON.stringify({ chapter: 2, updated: 1, slug, mode }),
-        )
-      }
-    }
-    return { ...localStorage }
+    localStorage.setItem(
+      'visual-math:v1:doira:mavzu',
+      JSON.stringify({ chapter: 2, answers: {}, finished: false, updated: 1 }),
+    )
   })
   await page.reload()
+  await expect(page.getByText('Doira yuzi · 3-bo‘lim')).toBeVisible()
   await click('Yordam')
   await click('Barcha darslarni qayta boshlash')
   await click('Bekor qilish')
-  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(before)
+  await expect(page.getByText('Doira yuzi · 3-bo‘lim')).toBeVisible()
   await click('Barcha darslarni qayta boshlash')
   await click('Ha, tozalash')
+  await expect(page.getByRole('button', { name: 'Avvalgi natijalarni tiklash' })).toBeVisible()
   await page.reload()
   await expect(page.getByText('Birinchi darsni boshlash')).toBeVisible()
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ unrelated: 'keep' })
   await click('Yordam')
   await click('Avvalgi natijalarni tiklash')
-  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(before)
+  await expect(page.getByText('Doira yuzi · 3-bo‘lim')).toBeVisible()
 })
 
 for (const reducedMotion of ['reduce', 'no-preference'] as const) {
@@ -44,6 +42,7 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
         JSON.stringify({ order, mastered: [], current: 5, attempts }),
       )
     })
+    await page.reload()
     await page.goto('/#/mashq/trigonometriya')
     await page.getByRole('button', { name: 'Natijani ko‘rish' }).click()
     const report = page.locator('section[data-celebrate]')

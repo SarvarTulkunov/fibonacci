@@ -1,0 +1,5 @@
+[
+ {"id":"first-solve","title":"Birinchi yechim","description":"Bitta mashqni to‘g‘ri yechdingiz.","icon":"star","rule":{"kind":"distinct-correct","threshold":1}},
+ {"id":"five-solved","title":"Bilimdon","description":"Beshta turli mashqni yechdingiz.","icon":"medal","rule":{"kind":"distinct-correct","threshold":5}},
+ {"id":"three-unaided","title":"Mustaqil qadam","description":"Uchta turli mashqni ishorasiz yechdingiz.","icon":"medal","rule":{"kind":"without-hints","threshold":3}}
+]

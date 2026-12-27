@@ -1,0 +1,6 @@
+[
+ {"id":"mathematics","title":"Matematika","courses":[
+ {"id":"geometry","title":"Geometriya","modules":[{"id":"plane","title":"Planimetriya","topics":["pifagor","doira"]}]},
+ {"id":"trigonometry","title":"Trigonometriya","modules":[{"id":"angles","title":"Burchaklar","topics":["trigonometriya"]}]}
+ ]}
+]

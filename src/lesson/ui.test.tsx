@@ -1,14 +1,15 @@
+import { dashboard } from '../storage/client'
 // @vitest-environment jsdom
 import { it, expect, afterEach, vi } from 'vitest'
 import { fireEvent, render, screen, cleanup } from '@testing-library/react'
 import { Choices, Task } from './LessonShell'
 import { config } from '../lessons/pifagor/steps'
-import { read, write } from '../storage/progress'
+import { read } from '../storage/progress'
 import { isNumberDraft, parseNumber } from './types'
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
-  localStorage.clear()
+  dashboard.entries.length = 0
 })
 it('keeps the prediction and explains a disabled step', () => {
   const pick = vi.fn(),
@@ -27,7 +28,7 @@ it('keeps the prediction and explains a disabled step', () => {
   expect(go).not.toHaveBeenCalled()
   expect(screen.getByText('Tanlang')).toBeTruthy()
 })
-it('rejects invalid parameters, versions and blocked storage', () => {
+it('rejects invalid parameters, versions and invalid database records', () => {
   const data = read('test', config)
   for (const patch of [
     { params: { a: 500, b: 3 } },
@@ -36,13 +37,15 @@ it('rejects invalid parameters, versions and blocked storage', () => {
     { answers: [] },
     { answers: { guess: 9 } },
   ]) {
-    localStorage.setItem('visual-math:v1:test', JSON.stringify({ ...data, updated: 4, ...patch }))
+    dashboard.entries[0] = {
+      topic: 'test',
+      mode: 'dars',
+      updated: 4,
+      revision: 1,
+      data: { ...data, ...patch } as typeof data,
+    }
     expect(read('test', config)).toEqual(data)
   }
-  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-    throw Error()
-  })
-  expect(write('test', data)).toBe(false)
 })
 it('allows unfinished decimals but rejects letters and misplaced signs', () => {
   for (const draft of ['', '-', '−0,', '−0,8', '.5', '12.', '2,375'])

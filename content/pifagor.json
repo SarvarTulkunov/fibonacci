@@ -1,0 +1,387 @@
+{
+  "id": "pifagor",
+  "title": "Pifagor teoremasi",
+  "question": "Kvadratlar orasida qanday bog‘lanish bor?",
+  "needs": "To‘g‘ri burchak va kvadrat yuzi",
+  "experiment": "pifagor",
+  "lessons": [
+    {
+      "id": "pifagor-park",
+      "version": 1,
+      "name": "Muammo",
+      "title": "Bog‘ni kesib o‘tsak, qancha yo‘l tejaymiz?",
+      "intro": "Bog‘ning bir burchagidan qarama-qarshi burchagiga bormoqchisiz. Chetdan yursangiz, avval 8 metr, keyin 6 metr yurishingiz kerak.",
+      "visual": "pifagor:0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Burilish burchagi 90°. Ikki yo‘lak va ularning uchlarini tutashtirgan diagonal to‘g‘ri burchakli uchburchak hosil qiladi. Tik burchakni hosil qilgan ikki tomon katet, uning qarshisidagi uzun tomon esa gipotenuza deyiladi."
+        },
+        {
+          "type": "formula",
+          "latex": "c=\\sqrt{8^2+6^2}=\\sqrt{100}=10"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chetdan yursak, 8 + 6 = 14 metr yo‘l bosamiz. Pifagor teoremasiga ko‘ra diagonal 10 metr. Demak, bog‘ni kesib o‘tsak, 4 metr tejaymiz. Hisobda nega uzunliklarni kvadratga oshirdik?"
+        }
+      ],
+      "check": {
+        "question": "Ikki yo‘l 60° burchak ostida tutashsa, Pifagor teoremasini qo‘llash mumkinmi?",
+        "options": [
+          "Ha",
+          "Yo‘q"
+        ],
+        "correct": 1,
+        "visual": "AngleTest",
+        "explain": "Pifagor teoremasi uchun a va b orasidagi burchak 90° bo‘lishi kerak. Burchakni 60° gacha kichraytirsak, a va b o‘zgarmaydi, c esa qisqaradi.",
+        "math": "a^2+b^2 \\ne c^2",
+        "alt": "Bir xil uzunlikdagi yo‘llar avval 90°, keyin 60° burchak hosil qiladi. 60° li holatda qarshi tomon qisqaroq."
+      }
+    },
+    {
+      "id": "pifagor-squares",
+      "version": 1,
+      "name": "Kvadratlar",
+      "title": "Uzunlikdan yuzaga o‘tamiz",
+      "intro": "Tomoni 3 birlik bo‘lgan kvadratga har birida 3 tadan birlik katak bo‘lgan 3 qator sig‘adi. Shuning uchun uning yuzi 3 × 3 = 9 kvadrat birlik.",
+      "visual": "pifagor:1",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Endi har bir tomonni alohida kvadratning cheti deb tasavvur qiling. Katetlar a va b bo‘lsa, ularning kvadratlari a² va b² yuzalarni beradi. Gipotenuza c ga qurilgan kvadratning yuzi esa c²."
+        },
+        {
+          "type": "formula",
+          "latex": "a^2+b^2=c^2"
+        },
+        {
+          "type": "paragraph",
+          "text": "Slayderda a ni o‘zgartiring. Ikki kichik yuza yig‘indisi doim katta yuzaga teng. Masalan, 3² + 4² = 25. Bu 25 birlik uzunlik degani emas. Tomon √25 = 5 birlik."
+        }
+      ],
+      "check": {
+        "question": "Kvadratning yuzi 36 kvadrat birlik. Uning tomoni necha birlik?",
+        "options": [
+          "6",
+          "18",
+          "36"
+        ],
+        "correct": 0,
+        "visual": "SquareSide",
+        "explain": "Bir qatorda 6 ta katak bor. Shunday 6 ta qator 36 ta katakni beradi. Demak, kvadratning har bir tomoni 6 birlik.",
+        "math": "6\\times 6=36,\\qquad \\sqrt{36}=6",
+        "alt": "Kvadrat 6 qator va 6 ustunga bo‘lingan. Jami 36 ta birlik kvadrat.",
+        "mistakes": {
+          "18": "Yuzani ikkiga bo‘lish tomon uzunligini bermaydi.",
+          "36": "36 — barcha kataklar soni."
+        }
+      }
+    },
+    {
+      "id": "pifagor-proof",
+      "version": 1,
+      "name": "Isbot",
+      "title": "Nega bu har doim ishlaydi?",
+      "intro": "To‘rtta bir xil uchburchakni katta kvadrat ichiga joylaymiz. Yuqori chetda ikkita katet yonma-yon turibdi. Moviy kesma 3 birlik, sariq kesma 4 birlik. Demak, katta kvadratning tomoni 3 + 4 = 7 birlik. O‘rtadagi kvadratning har bir tomoni esa gipotenuza, ya’ni 5 birlik.",
+      "visual": "pifagor:2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ikki o‘tkir burchak yig‘indisi 90°. Ular orasida qolgan burchak 180° − 90° = 90°. Demak, markazda kvadrat bor. Uning yuzini topish uchun katta yuzadan har biri ab/2 bo‘lgan to‘rtta uchburchakni ayiramiz."
+        },
+        {
+          "type": "formula",
+          "latex": "c^2=(a+b)^2-2ab=a^2+b^2"
+        },
+        {
+          "type": "paragraph",
+          "text": "Uchburchaklarni siljitganda ularning yuzi saqlanadi. Oxirida bo‘sh joy a² va b² ga ajraladi. Algebra ham xuddi shu narsani ko‘rsatadi. Qavs ochilganda hosil bo‘lgan 2ab ayirilib ketadi."
+        }
+      ],
+      "check": {
+        "question": "Ikkala katet ham 2 baravar uzaysa, gipotenuzaga qurilgan kvadratning yuzi necha marta ortadi?",
+        "options": [
+          "2 marta",
+          "4 marta",
+          "8 marta"
+        ],
+        "correct": 1,
+        "visual": "ScaleSquare",
+        "duration": 3,
+        "explain": "Katetlar 3 va 4 dan 6 va 8 ga uzaydi. Pushti gipotenuza ham 5 dan 10 ga uzaydi. Uni kvadratning bir tomoni deb oling. Yangi kvadratga yuzi 25 bo‘lgan to‘rtta kichik kvadrat sig‘adi.",
+        "math": "10^2 \\div 5^2 = 100 \\div 25 = 4",
+        "alt": "3, 4, 5 va 6, 8, 10 tomonli to‘g‘ri burchakli uchburchaklar. Gipotenuzalarga qurilgan kvadratlarning yuzalari 25 va 100.",
+        "mistakes": {
+          "2 marta": "2 marta ortgan kattalik — tomon uzunligi.",
+          "8 marta": "Yuzani hisoblashda ikkita o‘lcham qatnashadi."
+        }
+      }
+    },
+    {
+      "id": "pifagor-wire",
+      "version": 1,
+      "name": "Misol",
+      "title": "Gipotenuza ma’lum bo‘lsa-chi?",
+      "intro": "13 metrli sim ustunning uchidan yerdagi qoziqqacha tarang tortilgan. Ustun 12 metr baland va yerga tik. Qoziq ustun tagidan qancha uzoqda?",
+      "visual": "pifagor:3",
+      "blocks": [
+        {
+          "type": "example",
+          "steps": [
+            {
+              "why": "Sim to‘g‘ri burchak qarshisida, demak u gipotenuza. Yerdagi masofani a deb belgilaymiz.",
+              "tex": "a^2+12^2=13^2"
+            },
+            {
+              "why": "Ikkala tomondan ham 12² ni ayiramiz. Shunda chap tomonda faqat a² qoladi.",
+              "tex": "a^2=169-144=25"
+            },
+            {
+              "why": "5 ham, −5 ham kvadratga oshirilganda 25 chiqadi. Masofa musbat, demak javob 5 metr.",
+              "tex": "\\color{#07715d}{a=\\sqrt{25}=5\\;\\text{m}}"
+            }
+          ]
+        }
+      ],
+      "check": {
+        "question": "Katet 8, gipotenuza 10 bo‘lsa, ikkinchi katet qaysi ifoda bilan topiladi?",
+        "options": [
+          "√(100 + 64)",
+          "√(100 − 64)"
+        ],
+        "correct": 1,
+        "visual": "MissingLeg",
+        "explain": "Gipotenuzadagi kvadratning yuzi 100. Ma’lum katetdagi kvadratning yuzi 64. Qolgan 36 ni topgach, uning ildizini olamiz.",
+        "math": "\\sqrt{10^2-8^2}=\\sqrt{36}=6",
+        "alt": "Uchburchakning tomonlariga qurilgan kvadratlar. 100 dan 64 ni ayirsak, noma’lum katetdagi kvadratning yuzi 36, tomoni 6 bo‘ladi.",
+        "mistakes": {
+          "√(100 + 64)": "100 ikkala kichik kvadrat yuzining yig‘indisi."
+        }
+      }
+    }
+  ],
+  "practiceSets": [
+    {
+      "id": "pifagor-practice",
+      "title": "Mashqlar",
+      "exercises": [
+        {
+          "id": "pifagor-hypotenuse",
+          "version": 1,
+          "skill": "Gipotenuza",
+          "prompt": "Qaysi tomonning kvadrati qolgan ikkitasining kvadratlari yig‘indisiga teng?",
+          "given": "Chizmadagi kichik oq kvadrat 90° li burchakni bildiradi.",
+          "diagram": {
+            "kind": "triangle",
+            "a": 4,
+            "b": 3
+          },
+          "options": [
+            "a tomoni",
+            "b tomoni",
+            "c tomoni"
+          ],
+          "answer": "c tomoni",
+          "hint": "Avval kichik kvadrat bilan belgilangan 90° li burchakni toping.",
+          "steps": [
+            {
+              "why": "Gorizontal katetning uzunligi 4 birlik. Uning kvadratini topamiz.",
+              "math": "a² = 4² = 16"
+            },
+            {
+              "why": "Tik katet 3 birlik. Uning kvadratini ham hisoblaymiz.",
+              "math": "b² = 3² = 9"
+            },
+            {
+              "why": "To‘g‘ri burchak qarshisida c yotadi. Ikkala kvadratning yig‘indisi aynan c² ga teng.",
+              "math": "16 + 9 = 25 = 5² = c²"
+            }
+          ]
+        },
+        {
+          "id": "pifagor-area",
+          "version": 1,
+          "skill": "Uzunlik va yuza",
+          "prompt": "Gipotenuzaning uzunligi qancha?",
+          "given": "To‘g‘ri burchakli uchburchakning katetlari 15 va 8 birlik. Qiya tomon uzunligini toping.",
+          "diagram": {
+            "kind": "triangle",
+            "a": 15,
+            "b": 8,
+            "hide": "c"
+          },
+          "answer": 17,
+          "unit": "birlik",
+          "hint": "Ikki kvadrat yuzini qo‘shing. Uzunlik uchun kvadrat ildiz oling.",
+          "mistakes": {
+            "23": "8 + 15 ikki katet bo‘ylab yo‘l. Gipotenuza qisqaroq.",
+            "289": "Bu c². Qaysi musbat sonning kvadrati 289 ga teng?"
+          },
+          "steps": [
+            {
+              "why": "Gorizontal katetni o‘ziga ko‘paytiramiz.",
+              "math": "a² = 15 × 15 = 225"
+            },
+            {
+              "why": "Tik katet kvadratini ham qo‘shsak, qiya tomonning kvadrati chiqadi.",
+              "math": "c² = 225 + 8² = 225 + 64 = 289"
+            },
+            {
+              "why": "289 uzunlikning kvadrati. Uzunlikni topish uchun ildiz olamiz.",
+              "math": "c = √289 = 17 birlik"
+            }
+          ]
+        },
+        {
+          "id": "pifagor-ladder",
+          "version": 1,
+          "skill": "Noma’lum katet",
+          "prompt": "Narvon devorda qanday balandlikka yetadi?",
+          "given": "Uzunligi 10 m bo‘lgan narvon tik devorga suyangan. Narvonning pastki uchi devordan 6 m uzoqda.",
+          "diagram": {
+            "kind": "triangle",
+            "scene": "ladder",
+            "a": 6,
+            "b": 8,
+            "hide": "b",
+            "unit": " m"
+          },
+          "answer": 8,
+          "unit": "m",
+          "hint": "Narvon gipotenuza. Uning kvadratidan 6² ni ayiring.",
+          "mistakes": {
+            "4": "Uzunliklarni ayirish o‘rniga avval har birini kvadratga oshiring.",
+            "64": "64 kvadrat metr. Balandlik uchun uning kvadrat ildizini oling."
+          },
+          "steps": [
+            {
+              "why": "Narvon devor bilan yer orasidagi to‘g‘ri burchak qarshisida. Demak, 10 m gipotenuza.",
+              "math": "c² = 10² = 100"
+            },
+            {
+              "why": "Yer bo‘ylab 6 m masofa bir katet. Ikkinchi katet uchun uning kvadratini ayiramiz.",
+              "math": "b² = 100 − 6² = 64"
+            },
+            {
+              "why": "Devordagi tik kesma uzunligi musbat kvadrat ildizga teng.",
+              "math": "b = √64 = 8 m"
+            }
+          ]
+        },
+        {
+          "id": "pifagor-screen",
+          "version": 1,
+          "skill": "Ekran diagonali",
+          "prompt": "Ekran diagonali necha santimetr?",
+          "given": "Ekranning eni 24 sm, bo‘yi 18 sm. Diagonal qarama-qarshi burchaklarni tutashtiradi.",
+          "diagram": {
+            "kind": "triangle",
+            "a": 24,
+            "b": 18,
+            "scene": "screen",
+            "hide": "c",
+            "unit": " sm"
+          },
+          "answer": 30,
+          "unit": "sm",
+          "hint": "Diagonal ekranni ikkita bir xil to‘g‘ri burchakli uchburchakka ajratadi.",
+          "mistakes": {
+            "432": "24 × 18 ekran yuzini beradi. Diagonal bir kesmaning uzunligi."
+          },
+          "steps": [
+            {
+              "why": "Ekranning pastki cheti birinchi katet.",
+              "math": "24² = 576"
+            },
+            {
+              "why": "Chap cheti ikkinchi katet. Ikki katet kvadratini qo‘shamiz.",
+              "math": "c² = 576 + 18² = 576 + 324 = 900"
+            },
+            {
+              "why": "Qiya chiziqning uzunligini topish uchun ildiz olamiz.",
+              "math": "c = √900 = 30 sm"
+            }
+          ]
+        },
+        {
+          "id": "pifagor-diagonal",
+          "version": 1,
+          "skill": "Irratsional uzunlik",
+          "prompt": "Kvadrat diagonalining aniq uzunligi qancha?",
+          "given": "Kvadrat tomoni 5 sm. Yaxlitlanmagan javobni tanlang.",
+          "diagram": {
+            "kind": "triangle",
+            "a": 5,
+            "b": 5,
+            "scene": "square",
+            "hide": "c",
+            "unit": " sm"
+          },
+          "options": [
+            "10 sm",
+            "5√2 sm",
+            "25 sm",
+            "7,07 sm"
+          ],
+          "answer": "5√2 sm",
+          "hint": "c² = 2 · 5². Ildiz ostidan to‘liq kvadratni chiqaring.",
+          "mistakes": {
+            "7,07 sm": "Bu yaxshi yaqinlashuv. Savolda aniq qiymat so‘ralgan."
+          },
+          "steps": [
+            {
+              "why": "Pastki tomon 5 sm. Uning kvadrati 25.",
+              "math": "5² = 25"
+            },
+            {
+              "why": "Yon tomon ham 5 sm. Diagonal uchun ikkita bir xil sonni qo‘shamiz.",
+              "math": "c² = 25 + 25 = 50"
+            },
+            {
+              "why": "50 ni 25 × 2 deb yozamiz. 25 ning ildizi 5, qolgan 2 ildiz ostida qoladi.",
+              "math": "c = √(25 · 2) = 5√2 sm"
+            }
+          ]
+        },
+        {
+          "id": "pifagor-roof",
+          "version": 1,
+          "skill": "Uyning balandligi",
+          "prompt": "Tomning cho‘qqisi yerdan necha metr baland?",
+          "given": "Yerdan tomning pastki chetigacha 6 m. Tomning asosi 24 m, ikkala qiya tomoni ham 13 m. Cho‘qqi asosning o‘rtasi ustida joylashgan.",
+          "diagram": {
+            "kind": "triangle",
+            "scene": "roof",
+            "wallHeight": 6,
+            "a": 12,
+            "b": 5,
+            "hide": "b",
+            "unit": " m"
+          },
+          "answer": 11,
+          "unit": "m",
+          "hint": "Asosni teng ikkiga bo‘ling. Avval tomning o‘z balandligini toping, so‘ng unga devor balandligini qo‘shing.",
+          "mistakes": {
+            "5": "5 m — tomning asosidan cho‘qqigacha bo‘lgan masofa. Yerdan tomning asosigacha yana 6 m bor.",
+            "25": "25 — tom balandligining kvadrati. Ildiz oling va devor balandligini qo‘shing."
+          },
+          "steps": [
+            {
+              "why": "Tom simmetrik. Tik chiziq 24 m asosni teng ikkiga bo‘ladi.",
+              "math": "24 ÷ 2 = 12 m"
+            },
+            {
+              "why": "Tomning o‘ng yarmida gipotenuza 13 m, gorizontal katet 12 m. Tik katet tomning o‘z balandligini beradi.",
+              "math": "h = √(13² − 12²) = √25 = 5 m"
+            },
+            {
+              "why": "Yerdan tomning asosigacha 6 m, undan cho‘qqigacha yana 5 m. Ikkala balandlikni qo‘shamiz.",
+              "math": "H = 6 + 5 = 11 m"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

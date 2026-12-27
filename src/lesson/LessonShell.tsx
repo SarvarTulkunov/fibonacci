@@ -3,6 +3,7 @@ import { Award } from '../visual/Award'
 import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw } from 'lucide-react'
 import { RootText } from '../visual/Controls'
 import { ModeNav } from '../course/ModeNav'
+import { summary } from '../storage/client'
 import { read, write } from '../storage/progress'
 import type { Lesson, Params, Progress, Model, Result } from './types'
 import s from './Lesson.module.css'
@@ -20,8 +21,7 @@ export function lesson<P extends Params>(def: Lesson<P>) {
         return data.completed ? { ...data, stepId: def.steps[0].id } : data
       },
     )
-    const [saved, save] = useState(true),
-      [done, finish] = useState(false),
+    const [done, finish] = useState(false),
       [revision, reset] = useState(0)
     const dialog = useRef<HTMLDialogElement>(null)
     const { params: p, answers, stepId } = state
@@ -37,7 +37,7 @@ export function lesson<P extends Params>(def: Lesson<P>) {
       const flush = () => {
         dragging.current = false
         if (pending.current) {
-          save(write(slug, pending.current))
+          write(slug, pending.current)
           pending.current = null
         }
       }
@@ -56,7 +56,7 @@ export function lesson<P extends Params>(def: Lesson<P>) {
     useEffect(() => {
       const data = state.updated ? state : { ...state, updated: Date.now() }
       if (dragging.current) pending.current = data
-      else save(write(slug, data))
+      else write(slug, data)
     }, [state, slug])
     useEffect(() => {
       window.dispatchEvent(new Event('progresschange'))
@@ -104,15 +104,17 @@ export function lesson<P extends Params>(def: Lesson<P>) {
             <i key={v.id} className={i <= index ? s.filled : ''} />
           ))}
         </div>
-        {!saved && <p role="status">Bu brauzerda natijani saqlab bo‘lmadi.</p>}
+
         {done ? (
           <div className={s.end}>
             <Award slug={slug} />
             <h2>Dars yakunlandi!</h2>
             <p>{def.summary}</p>
-            <a className="primary" href={'#/mashq/' + slug}>
-              Mashq qilish <ArrowRight />
-            </a>{' '}
+            {summary(slug).exerciseIds.length > 0 && (
+              <a className="primary" href={'#/mashq/' + slug}>
+                Mashq qilish <ArrowRight />
+              </a>
+            )}{' '}
             <a className="secondary" href="#/">
               Barcha darslar <ArrowRight />
             </a>
@@ -167,7 +169,11 @@ export function Task({
     <div className={s.task} data-highlight={highlight}>
       <div className={s.question}>
         <span>
-          {m.index + 1}-qadam · {['Taxmin', 'Tajriba', 'Kuzatish', 'Xulosa', 'Mustaqil misol'][m.index]}
+          {m.index + 1}-qadam ·{' '}
+          {m.step.label ??
+            { predict: 'Taxmin', explore: 'Tajriba', explain: 'Xulosa', practice: 'Mustaqil misol' }[
+              m.step.kind
+            ]}
         </span>
         <h2>{prompt || m.step.prompt}</h2>
         {lead && <p>{lead}</p>}

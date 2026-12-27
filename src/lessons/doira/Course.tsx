@@ -1,7 +1,5 @@
-import { Fence, TripleRadius, Chord, HalveDiameter } from './Checks'
 import { Guide, colors } from '../../course/Guide'
 import { useState } from 'react'
-import { coursePage } from '../../course/CoursePage'
 import { Figure, Switch } from '../../course/Figure'
 import { fmt } from '../../lesson/types'
 import { Slider, SvgStage, TimelineControls, useMotion } from '../../visual/Controls'
@@ -9,7 +7,6 @@ import { Pieces } from './Scene'
 import { RadiusControl } from './RadiusControl'
 import { measure } from './geometry'
 import { counts } from './steps'
-import { problems } from './problems'
 function Pool({ rim, r, diameter = false }: { rim: boolean; r: number; diameter?: boolean }) {
   const R = r * 22
   return (
@@ -118,7 +115,7 @@ function Roll({ r, t }: { r: number; t: number }) {
     </SvgStage>
   )
 }
-function Visual({ chapter }: { chapter: number }) {
+export default function Visual({ chapter }: { chapter: number }) {
   const [step, set] = useState(0),
     [r, radius] = useState(3),
     [i, select] = useState(2)
@@ -266,110 +263,3 @@ function Visual({ chapter }: { chapter: number }) {
       )
   }
 }
-export default coursePage({
-  Visual,
-  problems,
-  chapters: [
-    {
-      name: 'Muammo',
-      title: 'Hovuz uchun qancha kafel kerak?',
-      intro:
-        'Radiusi 4 metr bo‘lgan dumaloq hovuz quryapsiz. Chetiga bir qator tasma, tekis tubiga esa kafel yotqiziladi. Ikkala xarid uchun nimani o‘lchaysiz?',
-      body: 'Hovuz chegarasi aylana deyiladi. Chegara bo‘ylab bir marta yurib chiqsangiz, aylana uzunligini o‘lchaysiz. Chegara ichidagi butun joy esa doira. Uni qoplash uchun nechta birlik kvadrat kerakligini yuza ko‘rsatadi.',
-      tex: 'C=2\\pi r \\qquad S=\\pi r^2',
-      insight:
-        'Hovuz chetiga 2 · π · 4 = 8π metr tasma kerak. Tubiga esa π · 4² = 16π kvadrat metr kafel ketadi. Chizmada chet va tubni navbat bilan tanlab, qaysi qism o‘lchanishini solishtiring.',
-      check: {
-        question: 'Dumaloq gulzorni panjara bilan o‘ramoqchisiz. Nimani topasiz?',
-        options: ['Yuzani', 'Uzunlikni'],
-        correct: 1,
-        Visual: Fence,
-        explain:
-          'Panjara gulzorning faqat chetidan o‘tadi. Sariq chiziqning uzunligi qancha panjara kerakligini ko‘rsatadi.',
-        math: 'C=2\\pi r',
-        alt: 'Panjara gulzor chegarasi bo‘ylab bir marta aylanadi. Panjara uchun aylana uzunligi kerak.',
-        mistakes: { Yuzani: 'Yuza gulzor ichida qancha joy borligini bildiradi.' },
-      },
-    },
-    {
-      name: 'Radius',
-      title: 'π nimani o‘lchaydi?',
-      intro:
-        'Markazdan aylananing istalgan nuqtasigacha masofa radius r. Markaz orqali bir chetdan ikkinchisiga o‘tsak, ikki radius yo‘l bosamiz. Bu diametr, ya’ni d = 2r.',
-      body: 'Aylana atrofiga ip o‘rab, keyin uni tekis yotqizganingizni tasavvur qiling. Ipga uchta diametr to‘liq sig‘adi va biroz joy ortadi. Har qanday aylanada uzunlikning diametrga nisbati bir xil son, π ≈ 3,14159.',
-      tex: '\\frac C d=\\pi \\quad\\Rightarrow\\quad C=2\\pi r',
-      insight:
-        '“π ni o‘lchang” tugmasi bilan g‘ildirakni dumalatib ko‘ring. Radiusni 3 dan 6 ga oshiring. Chegara ikki baravar uzayadi. Ichki joy esa ikki yo‘nalishda kengaygani uchun yuza to‘rt baravar ortadi. Bu r² ni tushuntiradi. Endi koeffitsiyent nega aynan π ekanini ko‘ramiz.',
-      check: {
-        question: 'Radius 3 marta ortsa, doira yuzi necha marta ortadi?',
-        options: ['3', '6', '9'],
-        correct: 2,
-        Visual: TripleRadius,
-        explain:
-          'Yuza formulasida radius o‘ziga ko‘paytiriladi. Radiusni uch baravar qilsak, yuza 3 × 3 marta ortadi. Katta doiraning har bir bo‘lagi kichik doira bilan teng yuzaga ega.',
-        math: '\\pi(3r)^2=9\\pi r^2=9S',
-        alt: 'Radiusi 3r bo‘lgan doira 9 ta teng sektorga bo‘lingan. Har bir sektorning yuzi radiusi r bo‘lgan kichik doira yuziga teng.',
-        mistakes: {
-          '3': '3 marta ortgan kattalik — radius.',
-          '6': 'Bu yerda 3 bilan 3 ni ko‘paytiramiz.',
-        },
-      },
-    },
-    {
-      name: 'Isbot',
-      title: 'Yoylardan to‘g‘ri to‘rtburchakka',
-      intro:
-        'Doirani teng bo‘laklarga kesamiz. Har bir bo‘lak sektor deyiladi. Uning ikki yon tomoni radius, tashqi egri cheti esa yoy. Sektorlarni navbatma-navbat tepaga va pastga qaratib tering.',
-      body: 'Yuqori chetda aylananing yarmi qoladi. Uning yoylari jami 2πr ÷ 2 = πr. Har bir yoy uchlarini to‘g‘ri chiziq bilan ulasak, vatar hosil bo‘ladi. Vatar yoydan qisqaroq. Shuning uchun qatorning tekis asosi hozircha πr dan qisqa.',
-      tex: 'S=\\underbrace{\\pi r}_{\\text{asos}}\\cdot\\underbrace{r}_{\\text{balandlik}}=\\pi r^2',
-      insight:
-        'Sektorlar soni oshganda yoylar yassilanadi. Vatarlar yig‘indisi πr ga, balandlik r ga yaqinlashadi. Chegarada to‘g‘ri to‘rtburchak yuzini olamiz. Kesish va qayta terish umumiy yuzani o‘zgartirmadi.',
-      check: {
-        question:
-          'Aylana 128 ta teng yoyga bo‘lindi. Bir yoyning uchlarini tutashtirgan vatar shu yoydan qisqami yoki uzunmi?',
-        options: ['Qisqaroq', 'Teng', 'Uzunroq'],
-        correct: 0,
-        Visual: Chord,
-        explain:
-          'A va B ni tutashtirgan to‘g‘ri kesma vatar deyiladi. Yoy esa egri yo‘ldan boradi. Yoy juda kichik bo‘lsa ham, vatar qisqaroq.',
-        math: '\\text{Vatar}<\\text{yoy}',
-        alt: '128 bo‘lakdan bittasi ajratilgan. O‘ngda farqni ko‘rsatish uchun yoyning egriligi bo‘rttirilgan. Vatar yoydan qisqa.',
-        mistakes: { Teng: 'Ko‘zga teng ko‘rinsa ham, kichik farq bor.' },
-      },
-    },
-    {
-      name: 'Misol',
-      title: 'Uzunlikdan yuzani qanday topamiz?',
-      intro:
-        'Dumaloq maydon atrofidagi chiziqning uzunligi 10π metr. Maydonni to‘liq bo‘yash uchun necha kvadrat metr joyni qoplash kerak?',
-      solution: [
-        {
-          why: 'Aylana uzunligi diametrdan π marta katta. Diametrni topish uchun uzunlikni π ga bo‘lamiz.',
-          tex: 'd=\\frac{10\\pi}{\\pi}=10\\;\\text{m}',
-        },
-        {
-          why: 'Markaz diametrni teng ikkiga bo‘ladi. Uning yarmi radiusga teng.',
-          tex: 'r=10\\div 2=5\\;\\text{m}',
-        },
-        {
-          why: 'Radiusni kvadratga oshirib, π ga ko‘paytiramiz. Taxminan 78,54 m² joyni bo‘yash kerak.',
-          tex: '\\color{#07715d}{S=\\pi\\cdot 5^2=25\\pi\\;\\text{m}^2}',
-        },
-      ],
-      check: {
-        question: 'Aylana uzunligi 12π m bo‘lsa, radius qancha?',
-        options: ['3 m', '6 m', '12 m'],
-        correct: 1,
-        Visual: HalveDiameter,
-        explain:
-          'Aylana uzunligini π ga bo‘lsak, diametr 12 m chiqadi. Markaz uni ikkita teng radiusga bo‘ladi.',
-        math: 'r=\\frac{12\\pi}{2\\pi}=6\\,\\text{m}',
-        alt: '12π m uzunlikdagi aylananing diametri 12 m. Diametr ikkita 6 metrli radiusdan iborat.',
-        mistakes: {
-          '12 m': '12 m butun diametrga teng.',
-          '3 m': 'Diametrni bir marta ikkiga bo‘lish kifoya.',
-        },
-      },
-    },
-  ],
-})

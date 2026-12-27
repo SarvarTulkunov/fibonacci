@@ -142,7 +142,11 @@ for (const { slug, keys, checks } of sets)
         if (i === 2) {
           await click(
             p,
-            slug === 'doira' ? 'Bo‘laklarni tering' : slug === 'pifagor' ? 'Qayta joylang' : 'Aylantiring',
+            slug === 'doira'
+              ? 'Bo‘laklarni tering'
+              : slug === 'pifagor'
+                ? 'Qayta joylang'
+                : 'Aylantiring',
           )
         }
         const quick = p.getByRole('region', { name: 'O‘zingizni sinab ko‘ring' })
@@ -293,6 +297,7 @@ test('Ferris wheel shows a full turn minus 30 degrees and links height to the so
       JSON.stringify({ order: [5], mastered: [], current: 0, attempts: {} }),
     ),
   )
+  await p.reload()
   await p.goto('/#/mashq/trigonometriya')
   const board = p.getByRole('img', { name: /Charxpalak/ })
   const slider = p.getByRole('slider', { name: 'Kabinaning burilish burchagi' })
@@ -354,6 +359,7 @@ test.describe('individual review from the report', () => {
         JSON.stringify({ order, mastered: [0], current: 6, attempts }),
       )
     })
+    await p.reload()
     await p.goto('/#/mashq/trigonometriya')
     const rows = p.getByRole('list', { name: 'Mashq natijalari' }).getByRole('button')
     const third = rows.nth(2)

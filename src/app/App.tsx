@@ -1,3 +1,5 @@
+import { syncError, retry, email } from '../storage/client'
+import { Account } from './Account'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -18,11 +20,14 @@ import { ProgressReset } from './ProgressReset'
 import s from './Home.module.css'
 const snapshot = () =>
   catalog.map((item) => {
-    const progress = read(item.slug, item.config)
+    const progress = item.config ? read(item.slug, item.config) : { completed: false, updated: 0 }
 
-    const practice = readSession(item.slug, 6)
-    const solved = practice.mastered.length === 6,
-      completed = progress.completed || solved
+    const practice = readSession(item.slug, item.exerciseIds.length)
+    const solved = item.exerciseIds.length > 0 && practice.mastered.length === item.exerciseIds.length,
+      completed =
+        progress.completed ||
+        solved ||
+        (!item.config && !item.exerciseIds.length && readBook(item.slug).finished)
     const recent = resume(item.slug, progress.updated, completed)
     return { ...item, ...progress, completed, recent, read: readBook(item.slug).finished, solved }
   })
@@ -71,17 +76,20 @@ function Header({ count, home }: { count: number; home: boolean }) {
           </button>
           <h2>Qanday ishlaydi?</h2>
           <p>
-            “O‘rganish” bo‘limida mavzuni to‘rtta qismda o‘rganing. Slayder yoki yo‘nalish tugmalari
-            bilan chizmani o‘zgartiring. Qiynalsangiz, “Ishora”ni oching.
+            “O‘rganish” bo‘limida mavzuni o‘rganing. Slayder yoki yo‘nalish tugmalari bilan chizmani
+            o‘zgartiring. Qiynalsangiz, “Ishora”ni oching.
           </p>
           <p>
-            Darsni yakunlash uchun “Tajriba”dagi besh qadamni tugating yoki “Mashqlar”dagi oltita
-            masalani to‘g‘ri yeching. Yechimini ko‘rgan masalalarni oxirida qayta yechishingiz mumkin.
+            Darsni yakunlash uchun tajribani tugating yoki barcha masalalarni to‘g‘ri yeching. Yechimini
+            ko‘rgan masalalarni oxirida qayta yechishingiz mumkin.
           </p>
           <p>
-            Natijalar shu brauzerda saqlanadi. Brauzer ma’lumotlari tozalansa, natijalar ham o‘chadi.
+            Natijalar serverda saqlanadi.{' '}
+            {!email &&
+              'Mehmon sifatida o‘qisangiz, brauzer cookie fayllarini o‘chirganda natijalaringizga kirish imkonini yo‘qotasiz.'}{' '}
             “Qayta boshlash” faqat ochiq tajribani yangilaydi.
           </p>
+          {helpOpen && <Account />}
           {home && helpOpen && <ProgressReset />}
         </dialog>
       </div>
@@ -89,6 +97,10 @@ function Header({ count, home }: { count: number; home: boolean }) {
   )
 }
 function Home({ items }: { items: Entries }) {
+  const subjects = [...new Set(items.map((t) => t.subject))]
+  const [subject, select] = useState('')
+  if (!items.length) return <main className="wrap">Darslar hali mavjud emas.</main>
+  if (subject) items = items.filter((t) => t.subject === subject)
   const recent = items
     .filter((i) => i.recent)
     .sort((a, b) => (b.recent?.time || 0) - (a.recent?.time || 0))[0]
@@ -99,7 +111,7 @@ function Home({ items }: { items: Entries }) {
         <Hero />
         <div>
           <h1>
-            Matematikani <em>kashf eting</em>
+            {subjects.length > 1 ? 'Fanlarni' : 'Matematikani'} <em>kashf eting</em>
           </h1>
           <p>
             {recent
@@ -120,59 +132,96 @@ function Home({ items }: { items: Entries }) {
       </section>
       <div className={s.heading}>
         <h2>Barcha darslar</h2>
+        {subjects.length > 1 && (
+          <select aria-label="Fan" value={subject} onChange={(e) => select(e.target.value)}>
+            <option value="">Barcha fanlar</option>
+            {subjects.map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+        )}
       </div>
       <div className={s.grid}>
-        {items.map(({ slug, title, question, needs, recent, completed, read, solved }, i) => (
-          <article key={slug} className={s.card}>
-            <div className={s.thumb}>
-              <Thumbnail index={i} />
-            </div>
-            <div className={s.body}>
-              <div className={s.meta}>
-                <strong>
-                  {completed ? (
-                    <>
-                      <Check size={16} /> Yakunlandi
-                    </>
-                  ) : recent ? (
-                    recent.label
-                  ) : (
-                    i + 1 + '-dars'
+        {items.map(
+          (
+            {
+              slug,
+              title,
+              question,
+              needs,
+              recent,
+              completed,
+              read,
+              solved,
+              exerciseIds,
+              experiment,
+              course,
+              subject: area,
+            },
+            i,
+          ) => (
+            <article key={slug} className={s.card}>
+              <div className={s.thumb}>
+                {experiment ? (
+                  <Thumbnail index={['pifagor', 'doira', 'trigonometriya'].indexOf(experiment)} />
+                ) : (
+                  <BookOpen size={72} />
+                )}
+              </div>
+              <div className={s.body}>
+                <div className={s.meta}>
+                  <strong>
+                    {completed ? (
+                      <>
+                        <Check size={16} /> Yakunlandi
+                      </>
+                    ) : recent ? (
+                      recent.label
+                    ) : (
+                      i + 1 + '-dars'
+                    )}
+                  </strong>
+                  <span>
+                    <Clock3 size={15} />
+                    10–15 daq
+                  </span>
+                </div>
+                {subjects.length > 1 && (
+                  <small>
+                    {area} · {course}
+                  </small>
+                )}
+                <h3>{title}</h3>
+                <p>{question}</p>
+                <div className={s.needs}>
+                  <BookOpen size={17} />
+                  <span>
+                    <span className="sr">Kerakli bilimlar: </span>
+                    {needs}
+                  </span>
+                </div>
+                <div className={s.links}>
+                  <a
+                    className={s.cta}
+                    href={'#/' + (recent?.mode === 'dars' ? 'dars' : 'mavzu') + '/' + slug}
+                  >
+                    {completed || read
+                      ? 'Qayta ko‘rish'
+                      : recent && recent.mode !== 'mashq'
+                        ? 'Davom etish'
+                        : 'Boshlash'}{' '}
+                    <ArrowRight size={17} />
+                  </a>
+                  {exerciseIds.length > 0 && (
+                    <a className={s.practice} href={'#/mashq/' + slug}>
+                      {solved ? <Check size={17} /> : <PencilLine size={17} />}Mashqlar
+                    </a>
                   )}
-                </strong>
-                <span>
-                  <Clock3 size={15} />
-                  10–15 daq
-                </span>
+                </div>
               </div>
-              <h3>{title}</h3>
-              <p>{question}</p>
-              <div className={s.needs}>
-                <BookOpen size={17} />
-                <span>
-                  <span className="sr">Kerakli bilimlar: </span>
-                  {needs}
-                </span>
-              </div>
-              <div className={s.links}>
-                <a
-                  className={s.cta}
-                  href={'#/' + (recent?.mode === 'dars' ? 'dars' : 'mavzu') + '/' + slug}
-                >
-                  {completed || read
-                    ? 'Qayta ko‘rish'
-                    : recent && recent.mode !== 'mashq'
-                      ? 'Davom etish'
-                      : 'Boshlash'}{' '}
-                  <ArrowRight size={17} />
-                </a>
-                <a className={s.practice} href={'#/mashq/' + slug}>
-                  {solved ? <Check size={17} /> : <PencilLine size={17} />}Mashqlar
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ),
+        )}
       </div>
     </main>
   )
@@ -191,6 +240,8 @@ export default function App() {
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', update)
+    // A deep link can arrive between the first render and this subscription.
+    set(location.hash)
     return () => window.removeEventListener('hashchange', update)
   }, [])
   const items = snapshot(),
@@ -204,12 +255,27 @@ export default function App() {
   return (
     <>
       <Header home={!route || route === '#/'} count={items.filter((i) => i.completed).length} />
+      {syncError !== 0 && (
+        <p className="wrap" role="alert">
+          Natijalar saqlanmadi.{' '}
+          {syncError === 409 || syncError === 401 ? (
+            <button onClick={() => location.reload()}>Sahifani yangilang</button>
+          ) : (
+            <button onClick={retry}>Qayta urinish</button>
+          )}
+        </p>
+      )}
       <Suspense fallback={<p className="wrap">Yuklanmoqda…</p>}>
         {item ? (
-          mode === 'mavzu' || mode === 'mashq' ? (
-            <item.Course mode={mode} slug={item.slug} title={item.title} />
+          mode !== 'dars' || !item.Page ? (
+            <item.Course
+              key={item.slug + mode}
+              mode={mode === 'mashq' && item.exerciseIds.length ? 'mashq' : 'mavzu'}
+              slug={item.slug}
+              title={item.title}
+            />
           ) : (
-            <item.Page slug={item.slug} title={item.title} />
+            <item.Page key={item.slug} slug={item.slug} title={item.title} />
           )
         ) : !route || route === '#/' ? (
           <Home items={items} />

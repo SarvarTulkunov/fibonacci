@@ -63,6 +63,7 @@ test('Pifagor roof includes the wall and rechecks the old answer', async ({ page
       JSON.stringify({ order: [5], current: 0, mastered: [5], attempts }),
     )
   })
+  await p.reload()
   await p.goto('/#/mashq/pifagor')
   await enter(p, '5')
   await expect(p.getByText(/Yerdan tomning asosigacha yana 6/)).toBeVisible()

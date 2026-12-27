@@ -1,0 +1,50 @@
+{
+  "pifagor": {
+    "mavzu": [
+      "pifagor-park@1",
+      "pifagor-squares@1",
+      "pifagor-proof@1",
+      "pifagor-wire@1"
+    ],
+    "mashq": [
+      "pifagor-hypotenuse@1",
+      "pifagor-area@1",
+      "pifagor-ladder@1",
+      "pifagor-screen@1",
+      "pifagor-diagonal@1",
+      "pifagor-roof@1"
+    ]
+  },
+  "doira": {
+    "mavzu": [
+      "doira-pool@1",
+      "doira-radius@1",
+      "doira-sectors@1",
+      "doira-garden@1"
+    ],
+    "mashq": [
+      "doira-diameter@1",
+      "doira-area@1",
+      "doira-circumference@1",
+      "doira-rug@1",
+      "doira-scale@1",
+      "doira-paint@1"
+    ]
+  },
+  "trigonometriya": {
+    "mavzu": [
+      "trigonometriya-wheel@1",
+      "trigonometriya-coordinates@1",
+      "trigonometriya-wave@1",
+      "trigonometriya-example@1"
+    ],
+    "mashq": [
+      "trigonometriya-point@1",
+      "trigonometriya-sine@1",
+      "trigonometriya-signs@1",
+      "trigonometriya-periodicity@1",
+      "trigonometriya-identity@1",
+      "trigonometriya-height@1"
+    ]
+  }
+}

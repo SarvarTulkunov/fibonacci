@@ -1,36 +1,35 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Lightbulb, FileText } from 'lucide-react'
 import { Choices, Feedback } from '../lesson/LessonShell'
 import { isNumberDraft, parseNumber } from '../lesson/types'
-import {
-  matches,
-  save,
-  readSession,
-  fresh,
-  startReview,
-  finishReview,
-  resultType,
-  type Session,
-  type Attempt,
-} from './state'
-import type { Problem } from './types'
+import { readSession, resultType, type Attempt } from './state'
+import type { PublicProblem as Problem } from '../../shared/content'
+import type { Feedback as Guidance, Command } from '../../shared/api'
+import { practice, ApiError } from '../storage/client'
 import { Results } from './Results'
 import { Sketch } from './Sketch'
 import { SolutionSteps, useGuide } from './SolutionSteps'
 import s from './Course.module.css'
 const blank: Attempt = { value: '', mistake: false, shown: false, hint: false, done: false }
-export function Exercises({ problems, slug }: { problems: Problem[]; slug: string }) {
+export function Exercises({
+  problems,
+  slug,
+  initial,
+}: {
+  initial: Guidance
+  problems: Problem[]
+  slug: string
+}) {
   const [session, set] = useState(() => readSession(slug, problems.length)),
-    [saved, setSaved] = useState(true)
+    [failure, fail] = useState(0),
+    [guidance, show] = useState(initial)
+  const pending = useRef(false)
+  const [busy, setBusy] = useState(false)
   const { order, current, attempts } = session,
     id = order[current],
     problem = problems[id],
     savedAttempt = attempts[id]
-  // A bookmarked solution may belong to a previous version of this question.
-  const a =
-    savedAttempt?.done && !savedAttempt.shown && !matches(problem, savedAttempt.value)
-      ? blank
-      : savedAttempt || blank
+  const a = savedAttempt || blank
   const single = !!session.previous && order.length === 1
   const [value, input] = useState(problem?.options || isNumberDraft(a.value) ? a.value : ''),
     [error, invalid] = useState('')
@@ -54,40 +53,53 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
       diagram.current.scrollIntoView({ block: 'start' })
     }
   }, [a.done])
-  useEffect(() => {
-    setSaved(save(slug, 'mashq', session))
-    if (session.mastered.length === problems.length) window.dispatchEvent(new Event('progresschange'))
-  }, [session, slug, problems.length])
-  useEffect(() => {
+
+  useLayoutEffect(() => {
     const target = returnedRow.current ?? heading.current
     target?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
     returnedRow.current?.scrollIntoView({ block: 'nearest' })
   }, [current])
-  function update(patch: Partial<Attempt>) {
-    set({
-      ...session,
-      mastered:
-        patch.done && !patch.shown && !session.mastered.includes(id)
-          ? [...session.mastered, id]
-          : session.mastered,
-      attempts: { ...attempts, [id]: { ...a, ...patch } },
-    })
+
+  async function act(cmd: Command) {
+    if (pending.current) return
+    pending.current = true
+    setBusy(true)
+    try {
+      const { session: next, feedback } = await practice(slug, cmd)
+      fail(0)
+      invalid('')
+      show(feedback)
+      if (['next', 'back', 'review', 'restart'].includes(cmd.action)) {
+        setCelebrate(cmd.action === 'next' && next.current === next.order.length && !single)
+        setReturnedId(single && next.current === next.order.length ? id : undefined)
+        guide.clear()
+        input(next.attempts[next.order[next.current]]?.value ?? '')
+      }
+      set(next)
+    } catch (e) {
+      fail(e instanceof ApiError ? e.status : 503)
+    } finally {
+      pending.current = false
+      setBusy(false)
+    }
   }
-  function move(next: Session, completed = false) {
-    setCelebrate(completed)
-    setReturnedId(single && next.current === next.order.length ? id : undefined)
-    guide.clear()
-    input('')
-    invalid('')
-    set(next)
-  }
-  function nextQuestion() {
-    const last = current + 1 === order.length
-    const next = session.previous && last ? finishReview(session) : { ...session, current: current + 1 }
-    move(next, last && !single)
-  }
-  const warning = !saved && <p role="status">Bu brauzerda natijani saqlab bo‘lmadi.</p>
+  const warning = busy ? (
+    <span className="sr" role="status">
+      Saqlanmoqda…
+    </span>
+  ) : (
+    failure !== 0 && (
+      <p role="alert">
+        Natijani saqlab bo‘lmadi.{' '}
+        {failure === 409 || failure === 401 ? (
+          <button onClick={() => location.reload()}>Sahifani yangilang</button>
+        ) : (
+          'Qayta urinib ko‘ring.'
+        )}
+      </p>
+    )
+  )
   if (current === order.length) {
     return (
       <>
@@ -101,12 +113,8 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
           problems={problems}
           attempts={attempts}
           order={order}
-          retry={(ids) => move(startReview(session, ids))}
-          restart={() => {
-            const ids = problems.map((_, i) => i)
-            // Older versions only saved the last subset of repeated questions.
-            move(order.length === ids.length ? startReview(session, ids) : fresh(ids, session.mastered))
-          }}
+          retry={(ids) => act({ action: 'review', ids })}
+          restart={() => act({ action: 'restart' })}
         />
       </>
     )
@@ -120,11 +128,9 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
       invalid('Javoblardan birini tanlang.')
       return
     }
-    const ok = matches(problem, value)
-    invalid('')
-    update({ value, done: ok, mistake: a.mistake || !ok })
+    void act({ action: 'check', value })
   }
-  const mistake = problem.mistakes?.[problem.options ? value : String(parseNumber(value))]
+  const mistake = guidance.mistake
   function edit(v: string) {
     input(v)
     invalid('')
@@ -134,7 +140,7 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
       {warning}
       <div className={s.bar}>
         {session.previous && !(single && a.done) && (
-          <button className={s.toResults} type="button" onClick={() => move(finishReview(session))}>
+          <button className={s.toResults} type="button" onClick={() => act({ action: 'back' })}>
             <ArrowLeft aria-hidden="true" />
             Natijalarga qaytish
           </button>
@@ -166,10 +172,16 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
           </>
         )}
       </div>
-      <article className={s.work} data-highlight={a.done ? guide.active : undefined}>
+      <article
+        aria-busy={busy}
+        inert={busy}
+        style={!problem.diagram ? { display: 'block', maxWidth: 740, margin: '32px auto' } : undefined}
+        className={s.work}
+        data-highlight={a.done ? guide.active : undefined}
+      >
         <div className={s.question}>
           <div className={s.meta}>
-            <b>{['Asoslar', 'Qo‘llash', 'Murakkab'][Math.floor(id / 2)]}</b>
+            <b>{['Asoslar', 'Qo‘llash', 'Murakkab'][Math.floor((id * 3) / problems.length)]}</b>
             {session.previous && !single && id + 1 + '-mashq · '}
             {problem.skill}
           </div>
@@ -178,15 +190,17 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
           </h2>
           {problem.given && <p>{problem.given}</p>}
         </div>
-        <div ref={diagram} className={s.sketch} data-solved={a.done || undefined}>
-          <Sketch
-            key={id + '-' + a.done}
-            data={problem.diagram}
-            reveal={a.done}
-            restore={restore}
-            onReplay={guide.clear}
-          />
-        </div>
+        {problem.diagram && (
+          <div ref={diagram} className={s.sketch} data-solved={a.done || undefined}>
+            <Sketch
+              key={id + '-' + a.done}
+              data={problem.diagram}
+              reveal={a.done}
+              restore={restore}
+              onReplay={guide.clear}
+            />
+          </div>
+        )}
         <div className={s.respond}>
           {!a.done && (
             <form
@@ -202,9 +216,7 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
                   <input
                     aria-label="Javob"
                     autoComplete="off"
-                    inputMode={
-                      typeof problem.answer === 'number' && problem.answer < 0 ? 'text' : 'decimal'
-                    }
+                    inputMode={problem.signed ? 'text' : 'decimal'}
                     placeholder="Javobingiz"
                     value={value}
                     onChange={(e) => {
@@ -231,7 +243,7 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
                 : error
                   ? { correct: false, message: error }
                   : a.mistake && a.value === value
-                    ? { correct: false, message: mistake || 'Yana urinib ko‘ring. ' + problem.hint }
+                    ? { correct: false, message: mistake || 'Yana urinib ko‘ring. ' + guidance.hint }
                     : undefined
             }
           />
@@ -239,7 +251,7 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
             <>
               <div className={s.tools}>
                 {!a.hint && (
-                  <button onClick={() => update({ hint: true })}>
+                  <button onClick={() => act({ action: 'hint' })}>
                     <Lightbulb />
                     Ishora
                   </button>
@@ -247,7 +259,7 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
 
                 <button
                   onClick={() => {
-                    update({ shown: true, done: true })
+                    void act({ action: 'reveal' })
                     invalid('')
                   }}
                 >
@@ -256,7 +268,7 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
                 </button>
               </div>
               {a.hint && (!a.mistake || a.value !== value || mistake) && (
-                <p className={s.hint}>{problem.hint}</p>
+                <p className={s.hint}>{guidance.hint}</p>
               )}
             </>
           ) : (
@@ -270,14 +282,15 @@ export function Exercises({ problems, slug }: { problems: Problem[]; slug: strin
               >
                 <SolutionSteps
                   guide={guide}
-                  steps={problem.steps}
+                  steps={guidance.steps ?? []}
+                  visual={!!problem.diagram}
                   restore={() => restore.current?.()}
                 />
                 {a.shown && !session.previous && (
                   <small>Bu savolni yakunda yana yechib ko‘rishingiz mumkin.</small>
                 )}
               </div>
-              <button className="primary" onClick={nextQuestion}>
+              <button className="primary" onClick={() => act({ action: 'next' })}>
                 {single
                   ? 'Natijalarga qaytish'
                   : current === order.length - 1

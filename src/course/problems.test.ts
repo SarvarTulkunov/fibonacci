@@ -1,12 +1,17 @@
 // @vitest-environment jsdom
 import { it, expect } from 'vitest'
-import { problems as triangles } from '../lessons/pifagor/problems'
-import { problems as circles } from '../lessons/doira/problems'
-import { problems as angles } from '../lessons/trigonometriya/problems'
+import pifagor from '../../content/pifagor.json'
+import doira from '../../content/doira.json'
+import trigonometriya from '../../content/trigonometriya.json'
+import { topicSchema } from '../../shared/content'
+import { dashboard } from '../storage/client'
+const [triangles, circles, angles] = [pifagor, doira, trigonometriya].map((data) =>
+  topicSchema.parse(data).practiceSets.flatMap((s) => s.exercises),
+)
 import {
   fresh,
   readSession,
-  save,
+  parseSession,
   matches,
   readBook,
   empty,
@@ -56,15 +61,10 @@ it('provides one unambiguous answer and a worked solution per question', () => {
   }
 })
 it('recovers from invalid reader and practice data', () => {
-  const key = 'visual-math:v1:test:'
-  localStorage.setItem(key + 'mavzu', JSON.stringify({ ...empty, chapter: 91 }))
-  localStorage.setItem(key + 'mashq', 'invalid')
   expect(readBook('test')).toEqual(empty)
-  expect(readSession('test', 2)).toEqual(fresh([0, 1]))
-  save('test', 'mashq', fresh([1, 1]))
-  expect(readSession('test', 2)).toEqual(fresh([0, 1]))
-  save('test', 'mashq', fresh([1], [0]))
-  expect(readSession('test', 2)).toEqual(fresh([1], [0]))
+  expect(parseSession('invalid', 2)).toEqual(fresh([0, 1]))
+  expect(parseSession(fresh([1, 1]), 2)).toEqual(fresh([0, 1]))
+  expect(parseSession(fresh([1], [0]), 2)).toEqual(fresh([1], [0]))
 })
 
 const correct: Attempt = { done: true, value: '1', mistake: false, shown: false, hint: false }
@@ -79,7 +79,7 @@ it('reloads a single clean question with its original number and the previous sh
   const single = startReview(report, [2])
   expect(single.order).toEqual([2])
   expect(single.attempts).toEqual({})
-  save('single', 'mashq', single)
+  dashboard.entries.push({ topic: 'single', mode: 'mashq', revision: 1, updated: 1, data: single })
   expect(resume('single', 0, false)?.label).toBe('3-mashq')
   const resumed = readSession('single', 3)
   expect(resumed).toEqual(single)
@@ -99,6 +99,5 @@ it('returns from a partial round without losing earlier results or crediting unf
 it('ignores a damaged saved report while keeping the open exercise usable', () => {
   const retake = startReview(report, [2])
   retake.previous = { 0: correct }
-  save('broken', 'mashq', retake)
-  expect(readSession('broken', 3)).toEqual(fresh([2], [0, 1]))
+  expect(parseSession(retake, 3)).toEqual(fresh([2], [0, 1]))
 })

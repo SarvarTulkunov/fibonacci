@@ -19,6 +19,7 @@ export const config: Config<Legs> = {
     {
       id: 'move',
       kind: 'explore',
+      label: 'Kuzatish',
       prompt: 'Uchburchaklarni ko‘chirsak, bo‘sh yuza o‘zgaradimi?',
       hint: 'Faqat boshidagi va oxiridagi joylashuvlarni solishtiring. Katta kvadrat ichida nechta teng uchburchak bor?',
     },

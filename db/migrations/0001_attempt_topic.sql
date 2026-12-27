@@ -1,0 +1,3 @@
+ALTER TABLE "fibonacci"."exercise_attempts" ADD COLUMN "topic_id" text;--> statement-breakpoint
+ALTER TABLE "fibonacci"."exercise_attempts" ADD CONSTRAINT "exercise_attempts_topic_id_topics_id_fk" FOREIGN KEY ("topic_id") REFERENCES "fibonacci"."topics"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "topic_history" ON "fibonacci"."exercise_attempts" USING btree ("learner_id","topic_id","created_at");

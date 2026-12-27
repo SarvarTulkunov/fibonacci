@@ -5,3 +5,8 @@ playwright-report/
 *.log
 .tmp/
 .wrangler/
+.env*
+!.env.example
+.dev.vars*
+.local/
+.idea/

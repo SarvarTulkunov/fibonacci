@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 export type StepKind = 'predict' | 'explore' | 'explain' | 'practice'
 export type Result = { correct: boolean; message: string; highlight?: string }
-export type Step = { id: string; kind: StepKind; prompt: string; hint: string }
+export type Step = { id: string; kind: StepKind; label?: string; prompt: string; hint: string }
 export type Params = Record<string, number>
 export type Progress<P = Params> = {
   version: 1

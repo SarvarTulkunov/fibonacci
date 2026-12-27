@@ -23,6 +23,7 @@ export const config: Config<CircleParams> = {
     {
       id: 'spread',
       kind: 'explore',
+      label: 'Kuzatish',
       prompt: 'Bo‘laklar ko‘payganda yuqori chet qanday o‘zgaradi?',
       hint: 'Avval 4 ta, keyin 64 ta sektorni terib ko‘ring. Yoylar tobora yassilanadi.',
     },
